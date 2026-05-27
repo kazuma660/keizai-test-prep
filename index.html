@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>経済学 中間試験対策問題</title>
+<style>
+  body { font-family: "Hiragino Sans", "Yu Gothic", sans-serif; max-width: 900px; margin: 30px auto; padding: 0 20px; line-height: 1.7; color: #222; background: #fafafa; }
+  h1 { border-bottom: 3px solid #2c5aa0; padding-bottom: 10px; color: #2c5aa0; }
+  h2 { background: #2c5aa0; color: white; padding: 8px 14px; margin-top: 40px; border-radius: 4px; }
+  h3 { color: #2c5aa0; border-left: 5px solid #2c5aa0; padding-left: 10px; margin-top: 30px; }
+  .q { background: white; border: 1px solid #ddd; border-radius: 6px; padding: 16px 20px; margin: 14px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .q-num { font-weight: bold; color: #c0392b; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; background: #f0f4fa; padding: 6px 12px; border-radius: 4px; color: #2c5aa0; font-weight: bold; display: inline-block; user-select: none; }
+  summary:hover { background: #dde6f3; }
+  .answer { background: #fff8dc; border-left: 4px solid #f1c40f; padding: 10px 14px; margin-top: 8px; border-radius: 4px; }
+  .info { background: #e8f4fd; border-left: 4px solid #3498db; padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+  ul.choices { list-style: none; padding-left: 0; }
+  ul.choices li { padding: 3px 0; }
+  .tag { display: inline-block; background: #95a5a6; color: white; font-size: 0.75em; padding: 2px 8px; border-radius: 10px; margin-right: 6px; }
+  .controls { text-align: right; margin: 10px 0; }
+  button { background: #2c5aa0; color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #1e3f73; }
+  /* 四択クイズ用 */
+  .quiz { background: white; border: 1px solid #ddd; border-radius: 6px; padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .quiz-q { font-weight: bold; margin-bottom: 12px; color: #2c3e50; }
+  .quiz-q .qnum { display: inline-block; background: #e74c3c; color: white; padding: 2px 10px; border-radius: 12px; margin-right: 8px; font-size: 0.9em; }
+  .choice-btn { display: block; width: 100%; text-align: left; background: #f8f9fa; color: #2c3e50; border: 2px solid #dee2e6; padding: 10px 14px; margin: 6px 0; border-radius: 6px; cursor: pointer; font-size: 1em; transition: all 0.15s; font-family: inherit; }
+  .choice-btn:hover:not(:disabled) { background: #e3eaf3; border-color: #2c5aa0; }
+  .choice-btn.correct { background: #d4edda !important; border-color: #28a745 !important; color: #155724; font-weight: bold; }
+  .choice-btn.correct::after { content: " ⭕"; }
+  .choice-btn.wrong { background: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
+  .choice-btn.wrong::after { content: " ❌"; }
+  .choice-btn:disabled { cursor: not-allowed; }
+  .feedback { margin-top: 10px; padding: 8px 12px; border-radius: 4px; font-weight: bold; display: none; }
+  .feedback.show { display: block; }
+  .correct-fb { background: #d4edda; color: #155724; border-left: 4px solid #28a745; }
+  .wrong-fb { background: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }
+  .explanation { display: none; margin-top: 8px; padding: 10px 14px; background: #fff8dc; border-left: 4px solid #f1c40f; border-radius: 4px; }
+  .score-board { position: sticky; top: 10px; background: linear-gradient(135deg,#2c5aa0,#1e3f73); color: white; padding: 12px 20px; border-radius: 8px; margin: 20px 0; text-align: center; font-size: 1.1em; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 10; }
+  .score-board .score-num { font-size: 1.4em; font-weight: bold; color: #ffd700; }
+</style>
+</head>
+<body>
+
+<h1>📘 経済学 中間試験対策問題</h1>
+<div class="info">
+  <strong>試験日：</strong>2026年5月28日(木) 9:00–10:00 ／ <strong>範囲：</strong>第1回〜第5回（持ち込み不可）<br>
+  各問題の「解答を表示」をクリックすると解答・解説が見られます。
+</div>
+<div class="controls">
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">全ての解答を開く</button>
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">全て閉じる</button>
+</div>
+
+<!-- ============ 四択クイズ ============ -->
+<h2>🧠 四択クイズ（間違えやすいポイント集中）</h2>
+<div class="info">授業スライドから「混同しやすい用語・例」を中心に四択化。選択肢をクリックすると○×が即表示されます。間違っても再挑戦OK。</div>
+<div class="score-board">
+  正解数：<span class="score-num" id="score">0</span> / <span id="total">30</span>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q1</span>「自動販売機で売られている缶コーヒー150円」について、150円は何にあたるか？</div>
+  <button class="choice-btn" data-c="a">a. 価値（支払意思額）</button>
+  <button class="choice-btn" data-c="b">b. 価格</button>
+  <button class="choice-btn" data-c="c">c. 効用</button>
+  <button class="choice-btn" data-c="d">d. 余剰</button>
+  <div class="feedback"></div>
+  <div class="explanation">「価格」は売買の際に買い手が売り手に支払う金額。同じ150円の商品でも消費者にとっての「価値（支払意思額）」は異なる。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q2</span> 完全競争市場の条件として<strong>当てはまらない</strong>のはどれか？</div>
+  <button class="choice-btn" data-c="a">a. 売り手と買い手が多数存在し、取引が相場の価格で行われる</button>
+  <button class="choice-btn" data-c="b">b. 売り手と買い手の双方が価値や費用の情報をよく知っている</button>
+  <button class="choice-btn" data-c="c">c. 政府が価格を決定し、需給を調整している</button>
+  <button class="choice-btn" data-c="d">d. 取引費用が低く、取引が円滑に行われる</button>
+  <div class="feedback"></div>
+  <div class="explanation">完全競争市場では、価格は「相場価格」として外から与えられる（売り手も買い手も決められない＝プライステイカー）。政府が価格を決めるのは介入であり、完全競争の条件には含まれない。</div>
+</div>
+
+<div class="quiz" data-correct="d">
+  <div class="quiz-q"><span class="qnum">Q3</span> コーヒー市場で「コーヒー自体の価格が上昇」したとき、需要曲線はどうなるか？</div>
+  <button class="choice-btn" data-c="a">a. 右にシフトする</button>
+  <button class="choice-btn" data-c="b">b. 左にシフトする</button>
+  <button class="choice-btn" data-c="c">c. 上にシフトする</button>
+  <button class="choice-btn" data-c="d">d. シフトしない（曲線上を動くだけ）</button>
+  <div class="feedback"></div>
+  <div class="explanation">注目している財自身の価格が変化しても需要曲線はシフトしない。曲線上を移動するだけ。シフトを起こすのは所得・好み・補完財や代替財の価格などの「他の要因」。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q4</span> 所得が増えたときに需要量が<strong>減る</strong>財を何というか？</div>
+  <button class="choice-btn" data-c="a">a. 上級財</button>
+  <button class="choice-btn" data-c="b">b. 下級財</button>
+  <button class="choice-btn" data-c="c">c. 中級財</button>
+  <button class="choice-btn" data-c="d">d. 補完財</button>
+  <div class="feedback"></div>
+  <div class="explanation">所得増→需要増：上級財／所得増→需要変化なし：中級財／所得増→需要減：下級財。補完財は「同時消費で効用が上がる財の組み合わせ」で別概念。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q5</span> コーヒーにとって砂糖は補完財である。砂糖の価格が上昇するとコーヒーの需要曲線はどう動くか？</div>
+  <button class="choice-btn" data-c="a">a. 右にシフト</button>
+  <button class="choice-btn" data-c="b">b. 左にシフト</button>
+  <button class="choice-btn" data-c="c">c. 変わらない</button>
+  <button class="choice-btn" data-c="d">d. 供給曲線と入れ替わる</button>
+  <div class="feedback"></div>
+  <div class="explanation">補完財（砂糖）の価格が上がると、砂糖がないとコーヒーが飲めない人は消費を減らす→コーヒーの需要量も減る→需要曲線は<strong>左</strong>にシフト。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q6</span> コーヒーにとって紅茶は代替財である。紅茶の価格が上昇するとコーヒーの需要曲線はどう動くか？</div>
+  <button class="choice-btn" data-c="a">a. 右にシフト</button>
+  <button class="choice-btn" data-c="b">b. 左にシフト</button>
+  <button class="choice-btn" data-c="c">c. 変わらない</button>
+  <button class="choice-btn" data-c="d">d. 垂直になる</button>
+  <div class="feedback"></div>
+  <div class="explanation">代替財（紅茶）が値上がりすると消費者は代わりにコーヒーを選ぶ→コーヒー需要量が増える→需要曲線は<strong>右</strong>にシフト。補完財と逆の動きになる点に注意。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q7</span> 原材料費が上昇したとき、供給曲線はどう動くか？</div>
+  <button class="choice-btn" data-c="a">a. 右にシフト</button>
+  <button class="choice-btn" data-c="b">b. 左にシフト</button>
+  <button class="choice-btn" data-c="c">c. シフトしない</button>
+  <button class="choice-btn" data-c="d">d. 需要曲線と一致する</button>
+  <div class="feedback"></div>
+  <div class="explanation">原材料費上昇→儲けが減る→生産者は生産量を減らす→供給曲線は<strong>左</strong>にシフト。生産技術向上の場合は逆に「右」へシフト。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q8</span> 相場価格が均衡価格より<strong>低い</strong>ときに発生する現象は？</div>
+  <button class="choice-btn" data-c="a">a. 超過供給が発生し、価格を上げる圧力が働く</button>
+  <button class="choice-btn" data-c="b">b. 超過需要が発生し、価格を上げる圧力が働く</button>
+  <button class="choice-btn" data-c="c">c. 超過需要が発生し、価格を下げる圧力が働く</button>
+  <button class="choice-btn" data-c="d">d. 何も起こらず均衡が維持される</button>
+  <div class="feedback"></div>
+  <div class="explanation">価格が低いと需要量＞供給量＝<strong>超過需要</strong>。買えない消費者が「もう少し高くても良い」と申し出るので価格上昇圧力が働く。価格が高いと逆に超過供給→価格下落圧力。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q9</span>「大学に進学することの機会費用」として<strong>最も適切</strong>なものは？</div>
+  <button class="choice-btn" data-c="a">a. 大学の学費だけ</button>
+  <button class="choice-btn" data-c="b">b. 高卒で働いたら得られた収入だけ</button>
+  <button class="choice-btn" data-c="c">c. 大学の学費 + 高卒で働いたら得られた収入</button>
+  <button class="choice-btn" data-c="d">d. 在学中に使った娯楽費</button>
+  <div class="feedback"></div>
+  <div class="explanation">機会費用 = 会計上の費用（学費）+ 見えない費用（働いていたら得られた収入）。「見えない費用」を含む点が重要。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q10</span> 独占企業の何が経済学的に「問題」とされるか？</div>
+  <button class="choice-btn" data-c="a">a. 独占企業が儲け過ぎていること</button>
+  <button class="choice-btn" data-c="b">b. 消費者が満足していないこと</button>
+  <button class="choice-btn" data-c="c">c. 過少生産により死荷重が発生していること</button>
+  <button class="choice-btn" data-c="d">d. 政府の税収が減ること</button>
+  <div class="feedback"></div>
+  <div class="explanation">独占の問題は「儲け過ぎ」ではなく、独占企業が利潤最大化のため社会的に最適な生産量より<strong>過少に生産</strong>し、その分の<strong>死荷重</strong>が発生することにある。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q11</span> 独占企業が超過利潤を最大化する生産量の条件は？</div>
+  <button class="choice-btn" data-c="a">a. 平均費用 = 平均収入</button>
+  <button class="choice-btn" data-c="b">b. 限界収入 = 限界費用</button>
+  <button class="choice-btn" data-c="c">c. 価格 = 限界費用</button>
+  <button class="choice-btn" data-c="d">d. 価格 = 平均費用</button>
+  <div class="feedback"></div>
+  <div class="explanation">独占企業は<strong>限界収入＝限界費用</strong>となる生産量を選ぶ。完全競争市場では「価格＝限界費用」となる点との違いに注意。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q12</span> 次のうち「自然独占」の例として最も適切なのは？</div>
+  <button class="choice-btn" data-c="a">a. 特許で保護された医薬品（クラリチン）</button>
+  <button class="choice-btn" data-c="b">b. 著作権で保護された音楽</button>
+  <button class="choice-btn" data-c="c">c. 水道事業</button>
+  <button class="choice-btn" data-c="d">d. スターバックスのコーヒー</button>
+  <div class="feedback"></div>
+  <div class="explanation">水道・電力・ガスは規模の経済が大きく、1社で供給するのが効率的＝<strong>自然独占</strong>。特許や著作権は「法による市場支配力」。スタバはコーヒー市場全体を独占していない（代替財あり）。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q13</span> 公共工事の入札で、複数の企業が事前に受注者や金額を決めることを何というか？</div>
+  <button class="choice-btn" data-c="a">a. 談合</button>
+  <button class="choice-btn" data-c="b">b. カルテル</button>
+  <button class="choice-btn" data-c="c">c. 私的独占</button>
+  <button class="choice-btn" data-c="d">d. シグナリング</button>
+  <div class="feedback"></div>
+  <div class="explanation"><strong>談合</strong>：入札時の事前相談。<strong>カルテル</strong>：価格や生産量を共同で決める。<strong>私的独占</strong>：競争相手を市場から締め出す行為。いずれも独占禁止法違反だが、用語の区別を正確に。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q14</span> 中古車市場で、売り手だけが車の故障歴を知っていて買い手は知らない。これは情報の非対称性のうちどれにあたるか？</div>
+  <button class="choice-btn" data-c="a">a. 逆選択（隠された特徴）</button>
+  <button class="choice-btn" data-c="b">b. モラルハザード（隠された行動）</button>
+  <button class="choice-btn" data-c="c">c. シグナリング</button>
+  <button class="choice-btn" data-c="d">d. スクリーニング</button>
+  <div class="feedback"></div>
+  <div class="explanation">契約を結ぶ<strong>前</strong>から存在する品質情報の非対称性＝<strong>逆選択</strong>。契約後の行動についての非対称性がモラルハザード。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q15</span> 自動車保険に加入した後、ドライバーが危険な運転をするようになる現象は？</div>
+  <button class="choice-btn" data-c="a">a. 逆選択</button>
+  <button class="choice-btn" data-c="b">b. モラルハザード</button>
+  <button class="choice-btn" data-c="c">c. 自然独占</button>
+  <button class="choice-btn" data-c="d">d. 外部経済</button>
+  <div class="feedback"></div>
+  <div class="explanation">契約を結んだ<strong>後</strong>に発生する行動選択の情報の非対称性が<strong>モラルハザード</strong>。「モラル（道徳）がないこと」ではなく、合理的行動の結果である点に注意。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q16</span> 能力の高い求職者が、自分の能力を示すために学歴や資格を取得する行動を何というか？</div>
+  <button class="choice-btn" data-c="a">a. シグナリング</button>
+  <button class="choice-btn" data-c="b">b. スクリーニング</button>
+  <button class="choice-btn" data-c="c">c. モラルハザード</button>
+  <button class="choice-btn" data-c="d">d. 逆選択</button>
+  <div class="feedback"></div>
+  <div class="explanation"><strong>シグナリング</strong>：情報を<strong>持つ側</strong>がそれを伝える行動（学歴・資格）。<br><strong>スクリーニング</strong>：情報を<strong>持たない側</strong>が複数契約を提示して相手の性質を見抜く行動（保険の契約メニュー、認知症検査など）。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q17</span> 企業が「低い固定給と高い歩合給」「高い固定給と低い歩合給」の二つの賃金プランを提示して、求職者に選ばせる。これは？</div>
+  <button class="choice-btn" data-c="a">a. シグナリング</button>
+  <button class="choice-btn" data-c="b">b. スクリーニング</button>
+  <button class="choice-btn" data-c="c">c. ピグー税</button>
+  <button class="choice-btn" data-c="d">d. カルテル</button>
+  <div class="feedback"></div>
+  <div class="explanation">情報を<strong>持たない側</strong>（企業）が複数の契約を用意し、相手（求職者）に選ばせることで相手の性質を知ろうとする行動＝<strong>スクリーニング</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q18</span> 次のうち「正の外部性（外部経済）」の例として正しいものは？</div>
+  <button class="choice-btn" data-c="a">a. 工場の煤煙による近隣住民の健康被害</button>
+  <button class="choice-btn" data-c="b">b. 養蜂業者の蜜蜂が果樹園の受粉を助ける</button>
+  <button class="choice-btn" data-c="c">c. たばこの煙による非喫煙者の健康被害</button>
+  <button class="choice-btn" data-c="d">d. 交通騒音による周辺住民への被害</button>
+  <div class="feedback"></div>
+  <div class="explanation">他人に<strong>良い影響</strong>を与える外部性が「正の外部性（外部経済）」。a, c, d はいずれも負の外部性（外部不経済）の例。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q19</span> 私的費用、外部費用、社会的費用の関係を正しく表しているのは？</div>
+  <button class="choice-btn" data-c="a">a. 社会的費用 = 私的費用 − 外部費用</button>
+  <button class="choice-btn" data-c="b">b. 私的費用 = 社会的費用 + 外部費用</button>
+  <button class="choice-btn" data-c="c">c. 社会的費用 = 私的費用 + 外部費用</button>
+  <button class="choice-btn" data-c="d">d. 外部費用 = 私的費用 + 社会的費用</button>
+  <div class="feedback"></div>
+  <div class="explanation"><strong>社会的費用 = 私的費用 + 外部費用</strong>。生産者は私的費用しか考慮しないため、外部費用分だけ過剰生産になり死荷重が発生する。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q20</span> 負の外部性のある市場でピグー税を課すと、供給曲線はどう動くか？</div>
+  <button class="choice-btn" data-c="a">a. 上方にシフトする</button>
+  <button class="choice-btn" data-c="b">b. 下方にシフトする</button>
+  <button class="choice-btn" data-c="c">c. シフトしない</button>
+  <button class="choice-btn" data-c="d">d. 水平になる</button>
+  <div class="feedback"></div>
+  <div class="explanation">ピグー税により企業の生産費用が増えるため、供給曲線は<strong>上方（左）にシフト</strong>する。これで消費者は社会的限界費用を正しく反映した価格を支払うようになる。</div>
+</div>
+
+<div class="quiz" data-correct="d">
+  <div class="quiz-q"><span class="qnum">Q21</span> コースの定理が成立するための条件として、<strong>当てはまらない</strong>のはどれか？</div>
+  <button class="choice-btn" data-c="a">a. 関係者間の交渉が経済的に可能（交渉費用が高すぎない）</button>
+  <button class="choice-btn" data-c="b">b. 財産権が明確に定義されている</button>
+  <button class="choice-btn" data-c="c">c. 交渉人数が多すぎない</button>
+  <button class="choice-btn" data-c="d">d. 政府が常に介入できる</button>
+  <div class="feedback"></div>
+  <div class="explanation">コースの定理は「<strong>政府の介入は必要ない</strong>」というのが主旨。財産権が明確で交渉費用が低ければ、当事者間の交渉で効率的な結果が得られる。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q22</span> 公共財の定義として正しいのは？</div>
+  <button class="choice-btn" data-c="a">a. 排除可能で競合性をもつ財</button>
+  <button class="choice-btn" data-c="b">b. 排除不可能で非競合性をもつ財</button>
+  <button class="choice-btn" data-c="c">c. 排除不可能で競合性をもつ財</button>
+  <button class="choice-btn" data-c="d">d. 排除可能で非競合性をもつ財</button>
+  <div class="feedback"></div>
+  <div class="explanation">公共財＝<strong>非排除性 + 非競合性</strong>（例：きれいな空気、防災）。<br>a＝私的財　c＝共有資源（コモンズ）　d＝クラブ財。混同しやすいので4分類表を確実に。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q23</span> 漁業資源は経済学上どの財に分類されるか？</div>
+  <button class="choice-btn" data-c="a">a. 私的財</button>
+  <button class="choice-btn" data-c="b">b. クラブ財</button>
+  <button class="choice-btn" data-c="c">c. 共有資源（コモンズ）</button>
+  <button class="choice-btn" data-c="d">d. 公共財</button>
+  <div class="feedback"></div>
+  <div class="explanation">漁業資源は「誰でも獲れる」が「獲ると他の人が獲れなくなる」＝<strong>排除不可能 × 競合性あり</strong>＝共有資源（コモンズ）。乱獲問題の原因となる。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q24</span> ケーブルテレビはどの財に分類されるか？</div>
+  <button class="choice-btn" data-c="a">a. 私的財</button>
+  <button class="choice-btn" data-c="b">b. クラブ財</button>
+  <button class="choice-btn" data-c="c">c. 共有資源</button>
+  <button class="choice-btn" data-c="d">d. 公共財</button>
+  <div class="feedback"></div>
+  <div class="explanation">契約者のみ視聴可能（排除可能）だが、加入者が増えても他の人の視聴量は減らない（非競合）＝<strong>クラブ財</strong>。映画館も同様。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q25</span> 労働市場における需要曲線が表す行動主体はどれか？</div>
+  <button class="choice-btn" data-c="a">a. 労働者</button>
+  <button class="choice-btn" data-c="b">b. 企業</button>
+  <button class="choice-btn" data-c="c">c. 政府</button>
+  <button class="choice-btn" data-c="d">d. 消費者</button>
+  <div class="feedback"></div>
+  <div class="explanation">労働市場では普通の財市場と逆。労働の「買い手」が<strong>企業（需要側）</strong>、「売り手」が<strong>労働者（供給側）</strong>。賃金が上がると雇いたい企業が減るので需要曲線は右下がり。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q26</span> 完全競争に近い労働市場で、均衡賃金より高い水準で最低賃金を規制すると何が起こるか？</div>
+  <button class="choice-btn" data-c="a">a. 失業がなくなる</button>
+  <button class="choice-btn" data-c="b">b. 全員の賃金が上がり総余剰が増える</button>
+  <button class="choice-btn" data-c="c">c. 労働の超過供給（失業）が発生し死荷重が生じる</button>
+  <button class="choice-btn" data-c="d">d. 何も起こらない</button>
+  <div class="feedback"></div>
+  <div class="explanation">最低賃金は<strong>下限規制</strong>。均衡賃金より高ければ企業の労働需要が減り、働きたい労働者は増える→<strong>超過供給＝失業</strong>。取引量が均衡より減るので死荷重が発生。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q27</span> 需要の価格弾力性が「大きい」のはどちらか？</div>
+  <button class="choice-btn" data-c="a">a. ブランド品・贅沢品</button>
+  <button class="choice-btn" data-c="b">b. 米などの生活必需品</button>
+  <button class="choice-btn" data-c="c">c. 水道</button>
+  <button class="choice-btn" data-c="d">d. 食塩</button>
+  <div class="feedback"></div>
+  <div class="explanation">贅沢品は「価格が上がると買い控える」＝<strong>弾力的（弾力性大）</strong>。生活必需品（米・水・塩）は価格が上がっても買わざるを得ない＝非弾力的。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q28</span> 公共財において「自分は供給に貢献せず他人の供給にタダ乗りする人が増え、結果的に誰も供給しなくなる」問題を何というか？</div>
+  <button class="choice-btn" data-c="a">a. 逆選択</button>
+  <button class="choice-btn" data-c="b">b. フリーライダー問題</button>
+  <button class="choice-btn" data-c="c">c. モラルハザード</button>
+  <button class="choice-btn" data-c="d">d. コースの定理</button>
+  <div class="feedback"></div>
+  <div class="explanation"><strong>フリーライダー問題</strong>。民間企業では対価が得られないため公共財供給が困難。だから政府による供給（税金）が必要となる。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q29</span> 日本で毎春行われる、労働組合と企業の団体交渉の仕組みを何というか？</div>
+  <button class="choice-btn" data-c="a">a. 労働組合</button>
+  <button class="choice-btn" data-c="b">b. 春闘</button>
+  <button class="choice-btn" data-c="c">c. 効率賃金仮説</button>
+  <button class="choice-btn" data-c="d">d. 人的資本</button>
+  <div class="feedback"></div>
+  <div class="explanation"><strong>春闘</strong>：毎年春に行われる賃金交渉。<strong>効率賃金仮説</strong>：高い賃金が労働者の離職を防ぎ貢献度を高めるという考え。両者の区別を確実に。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q30</span> 完全競争市場の条件を満たすときに政府が価格上限規制を行うとどうなるか？</div>
+  <button class="choice-btn" data-c="a">a. 消費者余剰が必ず増え、生産者余剰も増える</button>
+  <button class="choice-btn" data-c="b">b. 総余剰が増加し、社会全体で得をする</button>
+  <button class="choice-btn" data-c="c">c. 死荷重が発生し、財・サービスの質も低下する恐れがある</button>
+  <button class="choice-btn" data-c="d">d. 何も影響がない</button>
+  <div class="feedback"></div>
+  <div class="explanation">価格規制は一見消費者の味方に見えるが、超過需要が発生し取引量が減って<strong>死荷重</strong>が生じる。さらに競争が抑制されることで<strong>質の低下</strong>も招く（フランスパンの例）。</div>
+</div>
+
+<div class="controls">
+  <button onclick="resetQuiz()">🔄 クイズをリセット</button>
+</div>
+
+<script>
+let answered = new Set();
+let correct = 0;
+const total = document.querySelectorAll('.quiz').length;
+document.getElementById('total').textContent = total;
+
+document.querySelectorAll('.quiz').forEach((quiz, idx) => {
+  const correctAns = quiz.dataset.correct;
+  const fb = quiz.querySelector('.feedback');
+  const exp = quiz.querySelector('.explanation');
+  quiz.querySelectorAll('.choice-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const choice = btn.dataset.c;
+      if (choice === correctAns) {
+        btn.classList.add('correct');
+        fb.textContent = '⭕ 正解！';
+        fb.className = 'feedback show correct-fb';
+        exp.style.display = 'block';
+        quiz.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+        if (!answered.has(idx)) {
+          answered.add(idx);
+          correct++;
+          document.getElementById('score').textContent = correct;
+        }
+      } else {
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        fb.textContent = '❌ 不正解。もう一度考えてみよう。';
+        fb.className = 'feedback show wrong-fb';
+      }
+    });
+  });
+});
+
+function resetQuiz() {
+  answered.clear();
+  correct = 0;
+  document.getElementById('score').textContent = 0;
+  document.querySelectorAll('.quiz').forEach(quiz => {
+    quiz.querySelectorAll('.choice-btn').forEach(b => {
+      b.classList.remove('correct', 'wrong');
+      b.disabled = false;
+    });
+    quiz.querySelector('.feedback').className = 'feedback';
+    quiz.querySelector('.feedback').textContent = '';
+    quiz.querySelector('.explanation').style.display = 'none';
+  });
+}
+</script>
+
+<!-- ============ 第1章 ============ -->
+<h2>第1章　ミクロ経済学の考え方</h2>
+
+<div class="q">
+  <p><span class="q-num">問1-1.</span> <span class="tag">用語</span> 経済学において、消費者が「その物に対して現時点で支払っても良いと考える上限の金額」を何というか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>支払意思額</strong>（= 経済学における「価値」）。価格は売買の際に実際に支払う金額。価値は人によって、また時と場合によっても変わる。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問1-2.</span> <span class="tag">計算</span> 缶コーヒーに200円まで支払っても良いと思っていたAさんが、150円で購入した。生産者は100円の費用で生産した。消費者余剰・生産者余剰・総余剰を求めよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      消費者余剰 = 200 − 150 = <strong>50円</strong><br>
+      生産者余剰 = 150 − 100 = <strong>50円</strong><br>
+      総余剰 = 50 + 50 = <strong>100円</strong>
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問1-3.</span> <span class="tag">穴埋め</span> 完全競争市場の条件を5つ挙げよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      ① 財・サービスを取引する市場が存在<br>
+      ② 売り手と買い手の双方が価値や費用についての情報をよく知っている<br>
+      ③ 売り手と買い手が多数存在し、取引が相場の価格で行われる（プライステイカー）<br>
+      ④ 取引費用が低コストで円滑に行われる<br>
+      ⑤ 生産・消費に追随する財・サービスの市場も存在
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問1-4.</span> <span class="tag">財の種類</span> 次の財はそれぞれ「上級財」「中級財」「下級財」のどれか答えよ。</p>
+  <ul class="choices">
+    <li>(a) 所得が増えたときに需要量が増える財</li>
+    <li>(b) 所得が増えても需要量が変わらない財</li>
+    <li>(c) 所得が増えたときに需要量が減る財</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">(a) <strong>上級財</strong>　(b) <strong>中級財</strong>　(c) <strong>下級財</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問1-5.</span> <span class="tag">曲線シフト</span> 以下の場合、コーヒー市場の需要曲線は右・左どちらに移動するか。</p>
+  <ul class="choices">
+    <li>(a) 賃金が上昇（コーヒーが上級財の人が多い）</li>
+    <li>(b) 補完財である砂糖の価格が上昇</li>
+    <li>(c) 代替財である紅茶の価格が上昇</li>
+    <li>(d) 一部の人が新たにコーヒーを飲み始める（好みの変化）</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      (a) <strong>右</strong>（所得効果で需要増）<br>
+      (b) <strong>左</strong>（補完財が高くなり消費減）<br>
+      (c) <strong>右</strong>（代替財から流入し消費増）<br>
+      (d) <strong>右</strong>（新規消費者増）
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問1-6.</span> <span class="tag">曲線シフト</span> 供給曲線について、以下の場合は右・左どちらに移動するか。</p>
+  <ul class="choices">
+    <li>(a) 原材料費の上昇</li>
+    <li>(b) 生産技術の進歩</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">(a) <strong>左</strong>（生産量減）　(b) <strong>右</strong>（同じ価格でより多く生産可能）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問1-7.</span> <span class="tag">市場均衡</span> 相場価格が均衡価格より低いとき、市場では何が発生し、価格はどのように動くか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>超過需要</strong>が発生する。買いたくても買えない消費者が「もう少し高くても良い」と申し出るので、<strong>価格を上昇させる圧力</strong>が働く。（逆に価格が高いと超過供給が発生し価格を下げる圧力が働く）</div>
+  </details>
+</div>
+
+<!-- ============ 第2章 ============ -->
+<h2>第2章　余剰分析と政府の介入</h2>
+
+<div class="q">
+  <p><span class="q-num">問2-1.</span> <span class="tag">用語</span> 「ある選択肢を選んだ際に必要となる物やお金を他の用途に使ったとして、最大限に得られる満足度を金銭換算したもの」を何というか。また、その式を答えよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>機会費用</strong>。<br>「会計上の費用 + 見えない費用 = 機会費用」<br>例：大学進学の機会費用 = 学費 + 高卒で働いたら得られた収入。<br>収入 − 機会費用 = 超過利潤（経済的利益）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問2-2.</span> <span class="tag">図形解釈</span> 需要曲線・供給曲線において、各曲線の「高さ」は何を表すか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      需要曲線の高さ：消費者の<strong>支払意思額（価値）</strong><br>
+      供給曲線の高さ：生産者の<strong>機会費用</strong>
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問2-3.</span> <span class="tag">記述</span> 完全競争市場の均衡点では総余剰が最大になる理由を簡潔に説明せよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">均衡取引量を下回る量では「買い手の価値 > 売り手の費用」なので取引を増やすと余剰が増える。均衡取引量を上回ると「買い手の価値 < 売り手の費用」なので余剰が減る。よって均衡点で総余剰は最大となり、これを「資源配分が効率的」という。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問2-4.</span> <span class="tag">価格規制</span> 完全競争市場で、均衡価格より低い水準で価格上限規制を行うと何が起きるか。3点述べよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      ① <strong>超過需要</strong>が発生し、買えない人が出てくる<br>
+      ② 取引量が減少するため<strong>死荷重</strong>が発生（総余剰減少）<br>
+      ③ 競争が抑制されるため<strong>財・サービスの質が低下</strong>
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問2-5.</span> <span class="tag">用語</span> 政府の介入によって失われる余剰（取引が阻害されたことによる総余剰の損失）を何というか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>死荷重（しにかじゅう／デッドウェイトロス）</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問2-6.</span> <span class="tag">参入規制</span> 完全競争の条件を満たしている市場で、政府が新規参入を禁止すると総余剰はどうなるか説明せよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">供給曲線が左にシフトし、均衡取引量が減少。死荷重が発生し総余剰は減少する。よって完全競争市場の条件を満たすときは参入規制は望ましくない。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問2-7.</span> <span class="tag">記述</span> 「かわいそうな人」を助けるための政府の役割として、参入規制よりも望ましい政策は何か。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">困っている人への直接的な<strong>金銭給付</strong>や、他の職種への移動を支援する<strong>職業訓練</strong>などの<strong>再分配政策</strong>。交換の利益を損なわないため、結果として社会を豊かにする可能性が高い。</div>
+  </details>
+</div>
+
+<!-- ============ 第3章 ============ -->
+<h2>第3章　市場の失敗：独占と情報の非対称性</h2>
+
+<div class="q">
+  <p><span class="q-num">問3-1.</span> <span class="tag">用語</span> 完全競争市場の条件が満たされない状況を何というか。また5つのケースを答えよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>市場の失敗</strong>。①不完全競争　②外部性　③公共財　④情報の非対称性　⑤取引費用が大きい</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問3-2.</span> <span class="tag">用語</span> 売り手か買い手のどちらかが価格に影響を与える力を持つ状況のうち、1社の場合、2社の場合、3社以上の場合をそれぞれ何というか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">1社：<strong>独占</strong>　2社：<strong>複占</strong>　3社以上：<strong>寡占</strong>。価格に影響を与える力を「<strong>市場支配力</strong>（価格支配力）」という。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問3-3.</span> <span class="tag">記述</span> 独占企業が利潤を最大化する条件を式で答えよ。また、独占の「何が」社会的に問題なのか説明せよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      条件：<strong>限界収入 = 限界費用</strong><br>
+      問題点：独占企業は社会的に望ましい生産量よりも<strong>過少に生産</strong>し、価格を限界費用より高く設定する。その結果<strong>死荷重</strong>が発生することが問題（儲け過ぎ自体が問題ではない）。
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問3-4.</span> <span class="tag">用語</span> 規模の経済があり、1社による供給が効率的な場合に生じる独占を何というか。例も挙げよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>自然独占</strong>。例：水道、天然ガス、電力。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問3-5.</span> <span class="tag">独禁法</span> 日本の独占禁止法で禁止される行為のうち、以下のものを答えよ。</p>
+  <ul class="choices">
+    <li>(a) 複数の企業が連絡を取り合い、価格や生産量を共同で決める行為</li>
+    <li>(b) 公共工事の入札で、企業同士が事前に受注者や金額を決める行為</li>
+    <li>(c) 競争相手を市場から締め出して市場を独占しようとする行為</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">(a) <strong>カルテル</strong>　(b) <strong>談合</strong>　(c) <strong>私的独占</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問3-6.</span> <span class="tag">用語</span> 取引の一方が他方より多くの情報を持つ状況を何というか。また、契約「前」「後」の情報の非対称性をそれぞれ何というか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      <strong>情報の非対称性</strong><br>
+      契約前（品質に関する情報）：<strong>逆選択（逆淘汰／adverse selection）</strong>　例：中古車市場<br>
+      契約後（行動選択の情報）：<strong>モラルハザード</strong>　例：自動車保険加入後の危険運転
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問3-7.</span> <span class="tag">記述</span> 逆選択により「良いものから順に市場から消える」メカニズムを説明せよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">買い手は品質を正確に判断できないので、平均的な価格しか支払わない。すると平均より高品質を持つ売り手は売りたくなくなり市場から退出。残った財の平均品質が下がり、買い手はさらに安く買おうとし……と続き、最終的に市場が成立しなくなる。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問3-8.</span> <span class="tag">用語</span> 情報の非対称性に対する以下の対処を何というか。</p>
+  <ul class="choices">
+    <li>(a) 情報を持つ側が、自分の質が高いことを示すために学歴や資格を取得する</li>
+    <li>(b) 情報を持たない側が、複数の契約メニューを提示して相手に選ばせる</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">(a) <strong>シグナリング</strong>　(b) <strong>スクリーニング</strong></div>
+  </details>
+</div>
+
+<!-- ============ 第4章 ============ -->
+<h2>第4章　外部性と公共財</h2>
+
+<div class="q">
+  <p><span class="q-num">問4-1.</span> <span class="tag">用語</span> ある経済主体の活動が市場を通さずに直接他の経済主体の環境に影響を与えることを何というか。また、良い影響・悪い影響をそれぞれ何というか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>外部性</strong>。良い影響：<strong>正の外部性（外部経済）</strong>（例：養蜂業者が果樹園に与える花粉媒介）。悪い影響：<strong>負の外部性（外部不経済）</strong>（例：工場の煤煙による健康被害）。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問4-2.</span> <span class="tag">用語・関係</span> 私的費用、外部費用、社会的費用の関係を式で表せ。また、負の外部性があるとき市場ではどんな問題が起きるか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      <strong>社会的費用 = 私的費用 + 外部費用</strong><br>
+      生産者は外部費用を無視して私的費用のみで生産量を決めるため、社会的に望ましい水準より<strong>過剰に生産</strong>し、<strong>死荷重</strong>が発生する。
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問4-3.</span> <span class="tag">用語</span> 外部性に対する課税（=外部費用分を価格に上乗せ）と、減少させた分への補助金をそれぞれ何というか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">課税：<strong>ピグー税</strong>　補助金：<strong>ピグー補助金</strong>。ピグー税は供給曲線を上方にシフトさせ、消費者が社会的限界費用を反映した価格を支払うようにする。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問4-4.</span> <span class="tag">用語</span> 「誰が法的な財産権を持っているかには関係なく、当事者間の交渉によって社会的に効率的な結果が得られる」という定理を何というか。また、その成立条件を3つ挙げよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      <strong>コースの定理</strong>。<br>
+      ① 関係者間の交渉が経済的に可能（交渉費用が高すぎない）<br>
+      ② 財産権が明確に定義されている<br>
+      ③ 交渉人数が多すぎない
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問4-5.</span> <span class="tag">用語</span> 公共財が持つ2つの性質を答えよ。それぞれの意味も簡潔に。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      <strong>非排除性（排除不可能性）</strong>：利用者を特定の人々に限定するのが困難。<br>
+      <strong>非競合性</strong>：ある人が消費しても他の人の消費量が低下しない。
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問4-6.</span> <span class="tag">財の分類</span> 排除可能性と競合性によって財を4分類し、例も答えよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      <table border="1" cellpadding="6" style="border-collapse:collapse;background:white;">
+        <tr><th></th><th>排除可能</th><th>排除不可能</th></tr>
+        <tr><th>競合</th><td>私的財（自動車・食糧品）</td><td>共有資源（コモンズ）（魚類資源・水資源）</td></tr>
+        <tr><th>非競合</th><td>クラブ財（映画館・ケーブルTV）</td><td>公共財（きれいな空気・防災）</td></tr>
+      </table>
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問4-7.</span> <span class="tag">用語</span> 公共財において、自分は供給に貢献せずに他人の供給に「タダ乗り」する人が増え、結果的に供給されなくなる問題を何というか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>フリーライダー問題</strong>。民間企業は対価を得られないため、政府による供給が必要となる。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問4-8.</span> <span class="tag">用語</span> 政府が公共事業を行うかどうかの判断基準を決めるための分析手法を何というか。判断基準は2つ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      <strong>費用便益分析</strong>。<br>
+      手法1：純便益（便益−費用）が <strong>&gt; 0</strong> なら実施。<br>
+      手法2：便益 ÷ 費用 が <strong>&gt; 1</strong> なら実施。
+    </div>
+  </details>
+</div>
+
+<!-- ============ 第5章 ============ -->
+<h2>第5章　取引費用・労働市場・価格弾力性</h2>
+
+<div class="q">
+  <p><span class="q-num">問5-1.</span> <span class="tag">用語</span> 取引に付随する費用（取引相手を探す・移動する・契約を結ぶ等の費用）を何というか。これが大きいとどうなるか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>取引費用</strong>。取引費用が大きいと、本来交換の利益があるはずの取引が行われなくなり、総余剰が減少する（市場の失敗の原因の一つ）。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問5-2.</span> <span class="tag">記述</span> 公平性と効率性の関係について簡潔に説明せよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">公平性（資源を公平に分配）と効率性（社会的余剰を増やす）の間には<strong>トレードオフ</strong>がある。再分配政策は死荷重を生むが、所得の平等度を高める。「大きな政府 vs 小さな政府」論争の核心。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問5-3.</span> <span class="tag">労働市場</span> 労働市場における需要曲線・供給曲線はそれぞれ誰の行動を表すか。また、それぞれ右下がり・右上がりのどちらか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      需要曲線：<strong>企業</strong>の行動を表す。賃金が上がると雇いたい企業が減るので<strong>右下がり</strong>。<br>
+      供給曲線：<strong>労働者</strong>の行動を表す。賃金が上がると働きたい人が増えるので<strong>右上がり</strong>。<br>
+      交点で均衡賃金 W* と均衡雇用量 L* が決まる。
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問5-4.</span> <span class="tag">用語</span> 以下の用語を説明せよ。</p>
+  <ul class="choices">
+    <li>(a) 名目賃金 / 実質賃金</li>
+    <li>(b) 労働力率</li>
+    <li>(c) 有効求人倍率</li>
+    <li>(d) M字カーブ</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      (a) <strong>名目賃金</strong>：現金給与額の支払総額。<strong>実質賃金</strong>：名目賃金から物価上昇分を除いたもの。<br>
+      (b) <strong>労働力率</strong>：15歳以上人口に占める労働力の割合。<br>
+      (c) <strong>有効求人倍率</strong>：ハローワークでの「求人数 ÷ 求職者数」。1を超えると人手不足。<br>
+      (d) <strong>M字カーブ</strong>：女性の労働力率が結婚・出産期に低下し育児後に再上昇する現象（近年は谷が浅くなっている）。
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問5-5.</span> <span class="tag">最低賃金</span> 労働市場が完全競争に近い状態にあるとき、最低賃金制度（価格の下限規制）が均衡賃金より高い水準で実施されると何が起こるか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">労働の<strong>超過供給（=失業）</strong>が発生。取引が抑制され<strong>死荷重</strong>が生じる。労働者を保護するための規制が、結果的に取引を阻害してしまう。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問5-6.</span> <span class="tag">価格弾力性</span> 需要の価格弾力性の定義式を答えよ。また、1より大きい・小さいときの呼び方を答えよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      <strong>需要の価格弾力性 ε_d = − (需要量の変化率%) ÷ (価格の変化率%)</strong><br>
+      1より大きい：<strong>弾力的</strong>な需要（価格を少し上げると需要が大幅減）<br>
+      1より小さい：<strong>非弾力的</strong>な需要（価格変化に対して需要があまり変わらない）
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問5-7.</span> <span class="tag">価格弾力性</span> 「生活必需品」と「ブランド品・贅沢品」は、それぞれ需要の価格弾力性が大きいか小さいか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      生活必需品：価格弾力性が<strong>小さい</strong>（非弾力的。価格が上がっても買わざるを得ない）<br>
+      ブランド品・贅沢品：価格弾力性が<strong>大きい</strong>（弾力的。価格が上がると買い控える）
+    </div>
+  </details>
+</div>
+
+<!-- ============ 総合問題 ============ -->
+<h2>★ 総合問題（記述・図形応用）</h2>
+
+<div class="q">
+  <p><span class="q-num">総合1.</span> 大学が学生に5000円分の食券を配布したとき、学食市場の需要曲線が右にシフトする。配布前後の消費者余剰・生産者余剰・総余剰の変化を図を用いて説明せよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      需要曲線が右にシフトすると、均衡点はE1→E2に移動し、均衡価格はP1→P2に上昇、均衡取引量はQ1→Q2に増加する。<br>
+      ・<strong>生産者余剰は必ず増える</strong>（価格・取引量ともに上昇するため）<br>
+      ・<strong>消費者余剰は場合によって変わる</strong>（価格上昇はマイナス、取引量増加はプラス）<br>
+      ・<strong>社会全体（食券分込み）の総余剰は必ず増える</strong>
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">総合2.</span> 負の外部性がある市場（例：煤煙を出す工場）について、(1)私的限界費用曲線と社会的限界費用曲線の関係、(2)市場均衡量と社会的に最適な生産量の関係、(3)死荷重が発生する理由を述べよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      (1) 社会的限界費用曲線 = 私的限界費用曲線 + 限界外部費用。社会的限界費用曲線は私的限界費用曲線より上にある。<br>
+      (2) 市場均衡量 q1（私的限界費用と需要曲線の交点）&gt; 社会的最適生産量 q*（社会的限界費用と需要曲線の交点）。<strong>過剰生産</strong>になっている。<br>
+      (3) 生産者は外部費用を考慮せず私的限界費用のみで生産量を決めるため、社会的に最適な水準を超えて生産し、その差分の三角形（H）が<strong>死荷重</strong>となる。
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">総合3.</span> 独占企業が利潤を最大化する生産量の決定を、完全競争市場と比較して、(1)生産量、(2)価格、(3)消費者余剰、(4)生産者余剰、(5)総余剰、の観点から述べよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      独占企業は「限界収入 = 限界費用」となる生産量 Q* を選ぶ。完全競争市場の均衡生産量 Q' と比べ：<br>
+      (1) 生産量：Q* &lt; Q'（<strong>過少</strong>）<br>
+      (2) 価格：P* &gt; P'（<strong>高い</strong>）<br>
+      (3) 消費者余剰：独占の方が<strong>小さい</strong>（A のみ）<br>
+      (4) 生産者余剰：独占の方が<strong>大きい</strong>（B、完全競争では 0）<br>
+      (5) 総余剰：独占の方が<strong>小さい</strong>（差分の D が死荷重）
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">総合4.</span> 完全競争市場と独占市場の特徴を比較表でまとめよ（企業数、財の種類、価格設定、価格、総余剰）。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      <table border="1" cellpadding="6" style="border-collapse:collapse;background:white;">
+        <tr><th></th><th>完全競争市場</th><th>独占</th></tr>
+        <tr><td>企業数</td><td>多い</td><td>1社</td></tr>
+        <tr><td>財の種類</td><td>同質</td><td>類似した代替財がない</td></tr>
+        <tr><td>価格</td><td>価格受容者（プライステイカー）</td><td>価格設定者</td></tr>
+        <tr><td>価格水準</td><td>需要と供給の交点</td><td>限界費用より高い（完全競争より高い）</td></tr>
+        <tr><td>総余剰</td><td>最大</td><td>死荷重が生じる</td></tr>
+      </table>
+    </div>
+  </details>
+</div>
+
+<!-- ============ 小テスト復習 ============ -->
+<h2>🎯 小テスト実出題問題（重要）</h2>
+<div class="info">実際の小テストで出題された問題と正解。試験範囲の指針にもなっているので必ず復習しよう。</div>
+
+<h3>第1回小テスト</h3>
+
+<div class="q">
+  <p><span class="q-num">小1-1.</span> <span class="tag">出題</span> ミクロ経済学の目的を選択肢から選びなさい。</p>
+  <ul class="choices">
+    <li>1. 取引によって生じる人々の幸福を最大化すること</li>
+    <li>2. 取引によってもたらされる利益を最大化すること</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">正解：<strong>2.</strong> 取引によってもたらされる利益（交換の利益・余剰）を最大化すること。「幸福」ではなく「利益（余剰）」という点に注意。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小1-2.</span> <span class="tag">出題</span> 「交換によって消費者が得る利益を①、生産者が得る利益を②、社会全体の利益を③という」 ①〜③を選びなさい。<br>選択肢：a. 総余剰　b. 生産者余剰　c. 消費者余剰</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">① = <strong>c. 消費者余剰</strong>　② = <strong>b. 生産者余剰</strong>　③ = <strong>a. 総余剰</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小1-3.</span> <span class="tag">出題</span> 財産権や契約の履行が保障されている世界で、注目している財・サービスが非常に円滑に取引されている市場を何というか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>完全競争市場</strong>（×不完全競争市場）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小1-4.</span> <span class="tag">出題</span> 米市場を考える。「米の需要曲線は①の行動を表す。米の価格が上がると、需要量は②する。台風予報と南海トラフ地震臨時情報の発表が重なった8月のお盆前後に需要が爆発的に増加し、需要曲線は③に移動する。」<br>選択肢：a.消費者　b.生産者　c.増加　d.減少　e.右　f.左</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">① = <strong>a. 消費者</strong>　② = <strong>d. 減少</strong>　③ = <strong>e. 右</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小1-5.</span> <span class="tag">出題</span> 「米の供給曲線は①の行動を表す。米の価格が上がると、供給量は②する。米農家が米の作付けを減らすと、米市場の供給曲線は③に移動する。」</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">① = <strong>b. 生産者</strong>　② = <strong>c. 増加</strong>　③ = <strong>f. 左</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小1-6.</span> <span class="tag">出題</span> 米市場で均衡価格が2500円、均衡取引数量が55 kg のときのグラフを読み取る。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">均衡価格：<strong>2500円</strong>　均衡取引数量：<strong>55 kg</strong>。需要曲線と供給曲線の交点を読み取る。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小1-7.</span> <span class="tag">出題</span> 米の需要の価格弾力性は弾力的か非弾力的か？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>非弾力的</strong>。米は生活必需品なので、価格が上がっても買わざるを得ず、需要量があまり変化しない。</div>
+  </details>
+</div>
+
+<h3>第2回小テスト（労働市場と最低賃金規制）</h3>
+
+<div class="q">
+  <p><span class="q-num">小2-1.</span> <span class="tag">出題</span> 労働サービスが取引される場が労働市場。「労働の需要曲線は①の行動を表し、労働の供給曲線は②の行動を表す。」<br>選択肢：a. 労働者　b. 企業</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">① = <strong>b. 企業</strong>　② = <strong>a. 労働者</strong><br>※ 通常の財市場と逆。労働市場では、労働の「買い手」が企業、「売り手」が労働者。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小2-2.</span> <span class="tag">出題</span> 政府介入がなく労働市場の自由な取引に任せるとき、均衡点をE1とする。図の各領域を A,B,C,D,E,F で表したとき、以下を答えよ。</p>
+  <ul class="choices">
+    <li>(1) 消費者余剰（企業の余剰）</li>
+    <li>(2) 生産者余剰（労働者の余剰）</li>
+    <li>(3) 総余剰</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      (1) 消費者余剰 = <strong>A + B + D</strong><br>
+      (2) 生産者余剰 = <strong>C + F</strong><br>
+      (3) 総余剰 = <strong>A + B + C + D + F</strong>
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小2-3.</span> <span class="tag">出題</span> 政府が最低賃金を均衡賃金より高く規制したとき、労働市場では何が起こるか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">取引量が Q1 に減少し、<strong>超過供給（=失業）</strong>が発生する。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小2-4.</span> <span class="tag">出題</span> 最低賃金規制をしたときの余剰を答えよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      消費者余剰（企業）= <strong>A</strong><br>
+      生産者余剰（労働者）= <strong>B + C</strong><br>
+      総余剰 = <strong>A + B + C</strong><br>
+      （規制によって D + F の余剰が失われている）
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小2-5.</span> <span class="tag">出題</span> 最低賃金による価格規制は完全競争市場のときと比べると総余剰が減ることが知られている。総余剰の損失分を何というか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>死荷重</strong></div>
+  </details>
+</div>
+
+<h3>第3回小テスト①（独占）</h3>
+
+<div class="q">
+  <p><span class="q-num">小3-1.</span> <span class="tag">出題</span> 売り手側1社が市場を支配しているケースを何というか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>売手独占</strong>（売り手独占）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小3-2.</span> <span class="tag">出題</span> マクドナルド・ハンバーガー市場に関する問題。「マクドナルドは個々の店舗で異なる価格を設定できるが、独占企業ではない」場合、密接な代替財があるか？　また独占企業は価格①、消費者は価格②となる。<br>選択肢：a. 設定者　b. 受容者　c. 独占</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">代替財がある（→独占ではない）。独占の場合：①企業=<strong>a.設定者</strong>　②消費者=<strong>b.受容者</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小3-3.</span> <span class="tag">出題</span> 自然由来の市場支配力（独占企業がその生産に不可欠な資源を支配することで生じる独占）を生む資源を何というか？　また該当する産業の例を選べ。<br>選択肢：a. 設定権　b. 受容者　c. 必要資源　d. 個人　e. 市場全体　f. 何もしない　g. ガス事業</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">資源 = <strong>c. 必要資源</strong>　例 = <strong>g. ガス事業</strong>（自然独占の例として、水道・天然ガス・電力）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小3-4.</span> <span class="tag">出題</span> 5月のニュースで「複数の企業が連絡を取り合い、価格や生産量を共同で取り決める行為」が報じられた。この行為を何というか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>カルテル</strong>（独占禁止法違反）</div>
+  </details>
+</div>
+
+<h3>第3回小テスト②（情報の非対称性）</h3>
+
+<div class="q">
+  <p><span class="q-num">小3-5.</span> <span class="tag">出題</span> メルカリで、売り手が商品の品質を偽って出品し、買い手は事前に分からない。この状況を何というか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>逆選択</strong>（契約「前」の情報の非対称性）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小3-6.</span> <span class="tag">出題</span> メルカリで、上の問題を解決するため「商品到着後一週間以内であれば評価できる仕組み」がある。これに該当する経済学用語は？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>モラルハザード</strong>対策の仕組み（評価が遅延することによる事後の悪い行動を防ぐ＝モラルハザード抑制）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小3-7.</span> <span class="tag">出題</span> 自動車保険に加入することで、事故にあった時の保証があるので運転を慎重にしなくなる、という現象を何というか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>モラルハザード</strong>（契約「後」の隠された行動）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小3-8.</span> <span class="tag">出題</span> 高齢者の運転免許更新時の認知症検査制度のように、情報を持たない側（=政府）が情報を持つ側（=高齢者）に対して複数の選択肢を提示し、相手の質を見抜こうとする行為は？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>スクリーニング</strong>（×シグナリング。シグナリングは情報を持つ側がする行動）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小3-9.</span> <span class="tag">出題</span> タクシー運転手と運転中の事故問題。タクシー会社（プリンシパル）は運転手（エージェント）の安全運転を直接観察できない。このような関係を何というか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>プリンシパル=エージェント問題</strong>。情報の非対称性（モラルハザード）の典型例。</div>
+  </details>
+</div>
+
+<h3>第4回小テスト①（外部性）</h3>
+
+<div class="q">
+  <p><span class="q-num">小4-1.</span> <span class="tag">出題</span> 大学の図書館は、所蔵に関する書籍を多くの学生が低減利用しているが、ある学生が借りると他の学生はそれを読めない。この状況に該当する性質は？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>競合性（=非競合性なし）</strong>。図書館の本は1冊しかなければ競合性がある（×非排除性ではない）。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小4-2.</span> <span class="tag">出題</span> 公道での車（路上駐車車（NOx）や排気ガス）が周囲に与える影響は？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>負の外部性</strong>（外部不経済）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小4-3.</span> <span class="tag">出題</span> 企業がディーゼル車の使用に伴う負の外部費用を自社の費用に取り込むようになるとき、この経済主体は外部性を何しているというか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>内部化</strong>している</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小4-4.</span> <span class="tag">出題</span> 東京都は都市部でディーゼル車（トラックやマイクロバス）の販売を禁じるという規制を行った。この政策は経済学用語で何にあたるか？　また、ハイブリッド車購入を促進する企業に対する補助金は何か？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      販売禁止 → <strong>ピグー税</strong>（に類する直接規制／罰則）<br>
+      購入促進補助金 → <strong>ピグー補助金</strong>
+    </div>
+  </details>
+</div>
+
+<h3>第4回小テスト②（公共財）</h3>
+
+<div class="q">
+  <p><span class="q-num">小4-5.</span> <span class="tag">出題</span> 木材を流出に成立する財の性質を考えよ。木材は所有者だけが使えるが、誰でも切り出せる林の場合、特定の人を排除できるか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>非排除性</strong>（誰でも使えてしまう）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小4-6.</span> <span class="tag">出題</span> 漁場や森林資源など、排除不可能だが競合性のある財を何というか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>共有資源（コモンズ）</strong>（=準公共財）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小4-7.</span> <span class="tag">出題</span> 公共財が供給されるとき、自分は対価を払わずに他人の供給に乗っかる人が増え、結果的に誰も供給しなくなる問題は？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>フリーライダー問題</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小4-8.</span> <span class="tag">出題</span> 高所得者向けに集めた標本でなく、被験者をランダムに分けて効果を測定する手法は？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>ランダム化比較実験（RCT）</strong></div>
+  </details>
+</div>
+
+<h3>第5回小テスト（取引費用・労働経済）</h3>
+
+<div class="q">
+  <p><span class="q-num">小5-1.</span> <span class="tag">出題</span> 取引費用が大きすぎる場合に起きる問題は？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>交換の利益がある取引が行われず、総余剰が減少する</strong>（市場の失敗の一つ）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小5-2.</span> <span class="tag">出題</span> 政府が再分配のために規制をすると公平性は増すが効率性が損なわれる。資源配分の効率性と公平性の間にある関係を何というか？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>トレードオフ</strong>（公平性 vs 効率性）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小5-3.</span> <span class="tag">出題</span> 労働者の供給が乏しい労働市場で「賃金が上がっても新規労働者があまり増えない」状況を表す指標は？</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>労働供給の価格弾力性</strong>が低い状況。労働力率・有効求人倍率なども関連。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小5-4.</span> <span class="tag">出題</span> 「日本で成立した団体交渉の仕組みを①という。2026年の①では大手企業を中心に賃上げが要求されており、組合の回答が相次いでおり賃上げが認められている。賃金を上げることが労働者の離職を防いだり、貢献度を高めることを②という。」<br>選択肢：a.労働組合　b.春闘　c.人的資本　d.効率賃金仮説</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">① = <strong>b. 春闘</strong>　② = <strong>d. 効率賃金仮説</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">小5-5.</span> <span class="tag">出題</span> 「高市早苗首相は裁量労働制を検討している。生成AIなどを用いて裁量労働制について調べ、①〜③に当てはまる語句を選択肢から選びなさい。裁量労働制では①が労使で出退勤時間や仕事の進め方を決める働き方である。企業は残業代を支払う義務が②（ある／ない）。しかし労働者側は、③の恐れがあるため反対している。」<br>選択肢：a.企業　b.労働者　c.ある　d.ない　e.長時間労働　f.賃金未払い</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">① = <strong>b. 労働者</strong>　② = <strong>d. ない</strong>　③ = <strong>e. 長時間労働</strong></div>
+  </details>
+</div>
+
+<!-- ============ ヤマ・チェックリスト ============ -->
+<h2>📋 試験直前チェックリスト（ヤマ）</h2>
+<div class="info">
+小テストの傾向から、以下が出題されやすいポイント。試験前に確認しよう。
+<ul style="margin-top:10px;">
+  <li>✅ <strong>余剰の図形読み取り</strong>（消費者余剰・生産者余剰・総余剰、政府介入前後の比較。アルファベット領域での記述）</li>
+  <li>✅ <strong>需要曲線・供給曲線のシフト方向</strong>（所得・好み・補完財・代替財・原材料費・技術）</li>
+  <li>✅ <strong>用語の正確な定義</strong>（支払意思額、機会費用、死荷重、外部性、ピグー税、コースの定理）</li>
+  <li>✅ <strong>市場の失敗5種類</strong>（不完全競争／外部性／公共財／情報の非対称性／取引費用）</li>
+  <li>✅ <strong>情報の非対称性の用語整理</strong>：逆選択（前）・モラルハザード（後）・シグナリング（情報持つ側）・スクリーニング（情報ない側）</li>
+  <li>✅ <strong>公共財の2性質</strong>：非排除性・非競合性。財の4分類表（私的財/コモンズ/クラブ財/公共財）</li>
+  <li>✅ <strong>独占</strong>：限界収入＝限界費用、過少生産による死荷重</li>
+  <li>✅ <strong>労働市場</strong>：需要=企業、供給=労働者（普通の市場と逆！）。最低賃金規制で失業＝死荷重</li>
+  <li>✅ <strong>価格弾力性</strong>：生活必需品は非弾力的、贅沢品は弾力的</li>
+  <li>✅ <strong>労働経済</strong>：春闘、効率賃金仮説、裁量労働制、M字カーブ、有効求人倍率</li>
+</ul>
+</div>
+
+<hr>
+<p style="text-align:center;color:#888;margin-top:40px;">📚 がんばってください！ 試験当日は学生証と筆記用具を忘れずに。</p>
+
+</body>
+</html>
