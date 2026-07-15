@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>経済学 期末試験対策問題（中間後：第7〜12回）</title>
+<style>
+  body { font-family: "Hiragino Sans", "Yu Gothic", sans-serif; max-width: 900px; margin: 30px auto; padding: 0 20px; line-height: 1.7; color: #222; background: #fafafa; }
+  h1 { border-bottom: 3px solid #2c5aa0; padding-bottom: 10px; color: #2c5aa0; }
+  h2 { background: #2c5aa0; color: white; padding: 8px 14px; margin-top: 40px; border-radius: 4px; }
+  h3 { color: #2c5aa0; border-left: 5px solid #2c5aa0; padding-left: 10px; margin-top: 30px; }
+  .q { background: white; border: 1px solid #ddd; border-radius: 6px; padding: 16px 20px; margin: 14px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .q-num { font-weight: bold; color: #c0392b; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; background: #f0f4fa; padding: 6px 12px; border-radius: 4px; color: #2c5aa0; font-weight: bold; display: inline-block; user-select: none; }
+  summary:hover { background: #dde6f3; }
+  .answer { background: #fff8dc; border-left: 4px solid #f1c40f; padding: 10px 14px; margin-top: 8px; border-radius: 4px; }
+  .info { background: #e8f4fd; border-left: 4px solid #3498db; padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+  ul.choices { list-style: none; padding-left: 0; }
+  ul.choices li { padding: 3px 0; }
+  .tag { display: inline-block; background: #95a5a6; color: white; font-size: 0.75em; padding: 2px 8px; border-radius: 10px; margin-right: 6px; }
+  .controls { text-align: right; margin: 10px 0; }
+  button { background: #2c5aa0; color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #1e3f73; }
+  /* 四択クイズ用 */
+  .quiz { background: white; border: 1px solid #ddd; border-radius: 6px; padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  .quiz-q { font-weight: bold; margin-bottom: 12px; color: #2c3e50; }
+  .quiz-q .qnum { display: inline-block; background: #e74c3c; color: white; padding: 2px 10px; border-radius: 12px; margin-right: 8px; font-size: 0.9em; }
+  .choice-btn { display: block; width: 100%; text-align: left; background: #f8f9fa; color: #2c3e50; border: 2px solid #dee2e6; padding: 10px 14px; margin: 6px 0; border-radius: 6px; cursor: pointer; font-size: 1em; transition: all 0.15s; font-family: inherit; }
+  .choice-btn:hover:not(:disabled) { background: #e3eaf3; border-color: #2c5aa0; }
+  .choice-btn.correct { background: #d4edda !important; border-color: #28a745 !important; color: #155724; font-weight: bold; }
+  .choice-btn.correct::after { content: " ⭕"; }
+  .choice-btn.wrong { background: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
+  .choice-btn.wrong::after { content: " ❌"; }
+  .choice-btn:disabled { cursor: not-allowed; }
+  .feedback { margin-top: 10px; padding: 8px 12px; border-radius: 4px; font-weight: bold; display: none; }
+  .feedback.show { display: block; }
+  .correct-fb { background: #d4edda; color: #155724; border-left: 4px solid #28a745; }
+  .wrong-fb { background: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }
+  .explanation { display: none; margin-top: 8px; padding: 10px 14px; background: #fff8dc; border-left: 4px solid #f1c40f; border-radius: 4px; }
+  .score-board { position: sticky; top: 10px; background: linear-gradient(135deg,#2c5aa0,#1e3f73); color: white; padding: 12px 20px; border-radius: 8px; margin: 20px 0; text-align: center; font-size: 1.1em; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 10; }
+  .score-board .score-num { font-size: 1.4em; font-weight: bold; color: #ffd700; }
+  table.tbl { border-collapse: collapse; background: white; margin-top: 6px; }
+  table.tbl th, table.tbl td { border: 1px solid #bbb; padding: 6px 10px; }
+  table.tbl th { background: #eaf1fa; }
+</style>
+</head>
+<body>
+
+<p style="margin:0 0 16px;"><a href="index.html" style="color:#2c5aa0;font-weight:bold;text-decoration:none;">← 中間試験対策（第1〜5回）へ</a></p>
+<h1>📗 経済学 期末試験対策問題（中間後）</h1>
+<div class="info">
+  <strong>範囲：</strong>第7回〜第12回（マクロ経済学：GDP・物価・金融・財政・インフレ・国際収支・資産価格）<br>
+  各問題の「解答を表示」をクリックすると解答・解説が見られます。四択クイズは選択肢をクリックすると○×が即表示されます。<br>
+  <small>※ CPI・失業率・日銀短観DI・経常収支の内訳など「統計を調べる」系の数値は公表データにより変わります。試験前に最新の出典で確認してください。</small>
+</div>
+<div class="controls">
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">全ての解答を開く</button>
+  <button onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">全て閉じる</button>
+</div>
+
+<!-- ============ 四択クイズ ============ -->
+<h2>🧠 四択クイズ（間違えやすいポイント集中）</h2>
+<div class="info">小テストから「混同しやすい用語・因果関係」を中心に四択化。選択肢をクリックすると○×が即表示されます。間違っても再挑戦OK。</div>
+<div class="score-board">
+  正解数：<span class="score-num" id="score">0</span> / <span id="total">0</span>
+</div>
+
+<h3>マクロ経済の基礎（第7回）</h3>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q1</span> GDP（国内総生産）の定義として正しいのは？</div>
+  <button class="choice-btn" data-c="a">a. 一定期間に国内で生産された「すべての」財・サービスの取引総額</button>
+  <button class="choice-btn" data-c="b">b. 一定期間に国内で新しく生産された「最終的な」財・サービスの市場取引総額</button>
+  <button class="choice-btn" data-c="c">c. 一定期間に自国民が国内外で得た所得の合計</button>
+  <button class="choice-btn" data-c="d">d. 過去に生産されたものも含む資産の総額</button>
+  <div class="feedback"></div>
+  <div class="explanation">GDP＝一定期間に<strong>国内</strong>で<strong>新しく</strong>生産された<strong>最終的な</strong>財・サービスの市場取引総額。中間財は二重計算を避けるため含めない。「自国民が国内外で得た所得」はGNP（GNI）。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q2</span> ドイツで生産されたベンツは日本のGDPに含まれるか？</div>
+  <button class="choice-btn" data-c="a">a. 含まれる（日本で販売されるから）</button>
+  <button class="choice-btn" data-c="b">b. 含まれない（国内で生産されていないから）</button>
+  <button class="choice-btn" data-c="c">c. 含まれる（ドイツ企業でも売上は日本だから）</button>
+  <button class="choice-btn" data-c="d">d. 半分だけ含まれる</button>
+  <div class="feedback"></div>
+  <div class="explanation">GDPは「<strong>国内</strong>で生産された」ものが対象。生産地がドイツなので日本のGDPには含まれない（ドイツのGDPに入る）。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q3</span> ユニクロ（日本企業）が中国で生産する衣類は、どこに計上されるか？</div>
+  <button class="choice-btn" data-c="a">a. 日本のGDPに加算される</button>
+  <button class="choice-btn" data-c="b">b. どこにも計上されない</button>
+  <button class="choice-btn" data-c="c">c. 日本のGNPに加算される</button>
+  <button class="choice-btn" data-c="d">d. 中国のGNPに加算される</button>
+  <div class="feedback"></div>
+  <div class="explanation">GDPは「国内」基準、GNP（GNI）は「国民（自国の経済主体）」基準。日本企業が海外で生産→<strong>日本のGNPに加算</strong>（日本のGDPには入らない）。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q4</span> 家計が「労働市場」で提供するものと、そこで得るものの組み合わせは？</div>
+  <button class="choice-btn" data-c="a">a. 労働力を提供して労働所得を得る</button>
+  <button class="choice-btn" data-c="b">b. 税を提供して労働所得を得る</button>
+  <button class="choice-btn" data-c="c">c. 労働力を提供して利子・配当所得を得る</button>
+  <button class="choice-btn" data-c="d">d. 消費を提供して労働所得を得る</button>
+  <div class="feedback"></div>
+  <div class="explanation">家計は<strong>労働市場</strong>で労働力を提供し労働所得を得る。<strong>金融市場</strong>では利子・配当所得を得て、<strong>財・サービス市場</strong>で消費をする。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q5</span> 「基準年の価格を用いて各年の生産量を評価したGDP」を何というか？</div>
+  <button class="choice-btn" data-c="a">a. 名目GDP</button>
+  <button class="choice-btn" data-c="b">b. 実質GDP</button>
+  <button class="choice-btn" data-c="c">c. 潜在GDP</button>
+  <button class="choice-btn" data-c="d">d. 一人当たりGDP</button>
+  <div class="feedback"></div>
+  <div class="explanation"><strong>名目GDP</strong>＝そのときどきの価格で計算。<strong>実質GDP</strong>＝基準年の価格で評価し物価変動の影響を除いたもの。景気の実態を見るには実質を使う。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q6</span> 消費者物価指数（CPI）について、現在の基準年はどれか？</div>
+  <button class="choice-btn" data-c="a">a. 1990年</button>
+  <button class="choice-btn" data-c="b">b. 2010年</button>
+  <button class="choice-btn" data-c="c">c. 2020年</button>
+  <button class="choice-btn" data-c="d">d. 2026年</button>
+  <div class="feedback"></div>
+  <div class="explanation">CPIは基準年を100として指数化し、おおむね5年ごとに改定される。現行は<strong>2020年基準</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q7</span> 高校無償化が行われると、他の条件が一定のとき消費者物価指数はどうなるか？</div>
+  <button class="choice-btn" data-c="a">a. 上昇する</button>
+  <button class="choice-btn" data-c="b">b. 低下する</button>
+  <button class="choice-btn" data-c="c">c. 変わらない</button>
+  <button class="choice-btn" data-c="d">d. 判断できない</button>
+  <div class="feedback"></div>
+  <div class="explanation">高校授業料が実質ゼロ＝教育サービスの価格が下がる→CPIを構成する価格が下がる→CPIは<strong>低下</strong>する。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q8</span> 政府がガソリン補助金を減額すると、消費者物価指数にどう影響するか？</div>
+  <button class="choice-btn" data-c="a">a. 上げる方向に働く</button>
+  <button class="choice-btn" data-c="b">b. 下げる方向に働く</button>
+  <button class="choice-btn" data-c="c">c. 影響しない</button>
+  <button class="choice-btn" data-c="d">d. まず下げてから上げる</button>
+  <div class="feedback"></div>
+  <div class="explanation">補助金が減る→ガソリン小売価格が上がる→CPIを<strong>押し上げる</strong>。補助金は価格を抑える働きなので、減額は逆に効く。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q9</span> 政府が非正規雇用を正規雇用に転換する政策を行うと、失業率にどう影響するか？</div>
+  <button class="choice-btn" data-c="a">a. 失業率を下げる</button>
+  <button class="choice-btn" data-c="b">b. 失業率を上げる</button>
+  <button class="choice-btn" data-c="c">c. 失業率は変わらない</button>
+  <button class="choice-btn" data-c="d">d. 失業率が2倍になる</button>
+  <div class="feedback"></div>
+  <div class="explanation">正規／非正規は「雇用形態」の違いであって、どちらも「就業者」。就業者数も失業者数も変わらないので<strong>失業率は変化しない</strong>。</div>
+</div>
+
+<h3>金融（第8回）</h3>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q10</span> 銀行を介して資金が貸し手から借り手に融通される仕組みを何というか？</div>
+  <button class="choice-btn" data-c="a">a. 直接金融</button>
+  <button class="choice-btn" data-c="b">b. 間接金融</button>
+  <button class="choice-btn" data-c="c">c. 財政投融資</button>
+  <button class="choice-btn" data-c="d">d. クラウドファンディング</button>
+  <div class="feedback"></div>
+  <div class="explanation">銀行が仲介＝<strong>間接金融</strong>。企業が債券・株式を発行して市場から直接資金を集めるのが<strong>直接金融</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q11</span> 「銀行が融資をするときにつく利子」を何というか？</div>
+  <button class="choice-btn" data-c="a">a. 預金金利</button>
+  <button class="choice-btn" data-c="b">b. リスクプレミアム</button>
+  <button class="choice-btn" data-c="c">c. 貸出金利</button>
+  <button class="choice-btn" data-c="d">d. コールレート</button>
+  <div class="feedback"></div>
+  <div class="explanation">預金につく利子＝<strong>預金金利</strong>、融資につく利子＝<strong>貸出金利</strong>。優良企業向けの低い貸出金利の代表が<strong>長期プライムレート</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q12</span> 企業の業績が悪化してお金が返せないとき、債券と株式ではどちらが優先的に弁済されるか？</div>
+  <button class="choice-btn" data-c="a">a. 債券</button>
+  <button class="choice-btn" data-c="b">b. 株式</button>
+  <button class="choice-btn" data-c="c">c. 同時に同額</button>
+  <button class="choice-btn" data-c="d">d. どちらも弁済されない</button>
+  <div class="feedback"></div>
+  <div class="explanation">弁済順位は<strong>債券（債権者）が株式（株主）より優先</strong>。株主は残余財産の分配を最後に受けるためリスクが高い。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q13</span> 貨幣供給量 M1 の構成として正しいのは？</div>
+  <button class="choice-btn" data-c="a">a. 現金通貨 ＋ 定期預金</button>
+  <button class="choice-btn" data-c="b">b. 現金通貨 ＋ 預金通貨</button>
+  <button class="choice-btn" data-c="c">c. 現金通貨 ＋ 準備預金</button>
+  <button class="choice-btn" data-c="d">d. 預金通貨 ＋ 定期預金</button>
+  <div class="feedback"></div>
+  <div class="explanation">M1＝<strong>現金通貨＋預金通貨</strong>（すぐ決済に使える流動性の高いお金）。定期預金などを加えるとM2・M3になる。</div>
+</div>
+
+<div class="quiz" data-correct="d">
+  <div class="quiz-q"><span class="qnum">Q14</span> 中央銀行が直接コントロールできる「マネタリーベース」の構成は？</div>
+  <button class="choice-btn" data-c="a">a. 現金通貨 ＋ 預金通貨</button>
+  <button class="choice-btn" data-c="b">b. 預金通貨 ＋ 準備預金</button>
+  <button class="choice-btn" data-c="c">c. 定期預金 ＋ 準備預金</button>
+  <button class="choice-btn" data-c="d">d. 現金通貨 ＋ 準備預金</button>
+  <div class="feedback"></div>
+  <div class="explanation">マネタリーベース＝<strong>現金通貨＋準備預金（日銀当座預金）</strong>。金融機関が中央銀行に預ける義務のあるお金が「法定準備金」で、実際に預けている残高が「準備預金」。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q15</span> 金融機関が中央銀行からお金を借りるときにかかる金利を何というか？</div>
+  <button class="choice-btn" data-c="a">a. 法定金利</button>
+  <button class="choice-btn" data-c="b">b. 公定歩合（基準割引率・基準貸付利率）</button>
+  <button class="choice-btn" data-c="c">c. コールレート</button>
+  <button class="choice-btn" data-c="d">d. 長期プライムレート</button>
+  <div class="feedback"></div>
+  <div class="explanation">中央銀行から金融機関への貸出金利が<strong>公定歩合</strong>。金融機関どうしがごく短期に貸し借りするコール市場でつく金利が<strong>コールレート</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q16</span> 中央銀行が金融機関から国債などを「購入」するオペレーションを何というか？</div>
+  <button class="choice-btn" data-c="a">a. 買いオペレーション（資金供給）</button>
+  <button class="choice-btn" data-c="b">b. 売りオペレーション（資金吸収）</button>
+  <button class="choice-btn" data-c="c">c. 公定歩合操作</button>
+  <button class="choice-btn" data-c="d">d. 預金準備率操作</button>
+  <div class="feedback"></div>
+  <div class="explanation">中央銀行が国債を<strong>買う</strong>→市場にお金を供給（買いオペ、金融緩和）。国債を<strong>売る</strong>→お金を吸収（売りオペ、金融引き締め）。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q17</span> 2013年に日銀（黒田総裁）が大量の国債を買い入れた金融政策の効果として正しいのは？</div>
+  <button class="choice-btn" data-c="a">a. 貨幣供給量が増加し、投資が増え、物価は上昇する</button>
+  <button class="choice-btn" data-c="b">b. 貨幣供給量が減少し、投資が減り、物価は下落する</button>
+  <button class="choice-btn" data-c="c">c. 貨幣供給量は変わらず物価だけ上がる</button>
+  <button class="choice-btn" data-c="d">d. 金利が上昇して投資が減る</button>
+  <div class="feedback"></div>
+  <div class="explanation">買いオペ→貨幣供給量<strong>増加</strong>→金利低下→企業の投資<strong>増加</strong>→理論上、物価は<strong>上昇</strong>。これが金融緩和の狙い。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q18</span> 「貨幣供給量を増やし、物価を押し上げる」金融政策を何というか？</div>
+  <button class="choice-btn" data-c="a">a. 金融緩和政策</button>
+  <button class="choice-btn" data-c="b">b. 金融引き締め政策</button>
+  <button class="choice-btn" data-c="c">c. 緊縮財政政策</button>
+  <button class="choice-btn" data-c="d">d. 量的引き締め</button>
+  <div class="feedback"></div>
+  <div class="explanation">貨幣供給量を増やす＝<strong>金融緩和</strong>。逆に減らして物価を抑えるのが<strong>金融引き締め</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q19</span> 現在の日銀の「政策金利」はどれか？</div>
+  <button class="choice-btn" data-c="a">a. 10年物国債の利子率</button>
+  <button class="choice-btn" data-c="b">b. 無担保コール翌日物金利</button>
+  <button class="choice-btn" data-c="c">c. 公定歩合</button>
+  <button class="choice-btn" data-c="d">d. 長期プライムレート</button>
+  <div class="feedback"></div>
+  <div class="explanation">現在の政策金利は<strong>無担保コール翌日物金利</strong>（短期金利）。かつては公定歩合が政策金利だった。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q20</span> 年利0.7%（固定）の定期預金に100万円を預けると、5年間で受け取る税引き前利子は？</div>
+  <button class="choice-btn" data-c="a">a. 7,000円</button>
+  <button class="choice-btn" data-c="b">b. 35,000円</button>
+  <button class="choice-btn" data-c="c">c. 50万円</button>
+  <button class="choice-btn" data-c="d">d. 70,000円</button>
+  <div class="feedback"></div>
+  <div class="explanation">1,000,000 × 0.7% × 5年 ＝ 1,000,000 × 0.007 × 5 ＝ <strong>35,000円</strong>（単利で計算）。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q21</span> 日銀が政策金利を引き上げる（利上げ）と、企業の投資と住宅投資はどうなるか？</div>
+  <button class="choice-btn" data-c="a">a. どちらも増加する</button>
+  <button class="choice-btn" data-c="b">b. どちらも減少する</button>
+  <button class="choice-btn" data-c="c">c. 企業投資だけ増える</button>
+  <button class="choice-btn" data-c="d">d. 変わらない</button>
+  <div class="feedback"></div>
+  <div class="explanation">金利上昇→借入コスト増→<strong>企業の投資も住宅投資も減少</strong>。投資は金利と逆方向に動く（投資関数は右下がり）。</div>
+</div>
+
+<h3>財政（第9回）</h3>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q22</span> 財政の役割のうち、「過度な不平等を是正すること」を何というか？</div>
+  <button class="choice-btn" data-c="a">a. 公共財の提供</button>
+  <button class="choice-btn" data-c="b">b. 所得の再配分</button>
+  <button class="choice-btn" data-c="c">c. ビルトインスタビライザー</button>
+  <button class="choice-btn" data-c="d">d. 資源配分の調整</button>
+  <div class="feedback"></div>
+  <div class="explanation">財政の3機能＝①資源配分（公共財の提供）②<strong>所得の再配分</strong>（累進課税・社会保障で格差是正）③経済の安定化（景気調整。自動安定装置＝ビルトインスタビライザー）。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q23</span> 自然災害や急激な経済悪化に対応するために組む「臨時の予算」を何というか？</div>
+  <button class="choice-btn" data-c="a">a. 一般会計予算</button>
+  <button class="choice-btn" data-c="b">b. 特別会計</button>
+  <button class="choice-btn" data-c="c">c. 補正予算</button>
+  <button class="choice-btn" data-c="d">d. 暫定予算</button>
+  <div class="feedback"></div>
+  <div class="explanation">毎年1回組む基本予算が<strong>一般会計予算</strong>、想定外の事態に追加で組むのが<strong>補正予算</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q24</span> 一般会計予算の歳出（政策的経費）のうち、最も多くを占めるのは？</div>
+  <button class="choice-btn" data-c="a">a. 国債費</button>
+  <button class="choice-btn" data-c="b">b. 地方交付税交付金</button>
+  <button class="choice-btn" data-c="c">c. 社会保障関係費</button>
+  <button class="choice-btn" data-c="d">d. 防衛関係費</button>
+  <div class="feedback"></div>
+  <div class="explanation">政策遂行にかかる費用＝<strong>政策的経費</strong>、国債発行に伴う費用＝<strong>国債費</strong>。政策的経費で最大は<strong>社会保障関係費</strong>（高齢化で増大）。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q25</span> 歳入の「税収」のうち、近年最も多い税目はどれか？</div>
+  <button class="choice-btn" data-c="a">a. 消費税</button>
+  <button class="choice-btn" data-c="b">b. 所得税</button>
+  <button class="choice-btn" data-c="c">c. 法人税</button>
+  <button class="choice-btn" data-c="d">d. 相続税</button>
+  <div class="feedback"></div>
+  <div class="explanation">近年の税収トップは<strong>消費税</strong>（次いで所得税・法人税）。政府が発行する国債による収入は税収ではなく<strong>公債金収入</strong>に計上される。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q26</span> 「政策的経費を公債金収入以外の歳入でどれだけまかなえているか」を示す指標は？</div>
+  <button class="choice-btn" data-c="a">a. ビルトインスタビライザー</button>
+  <button class="choice-btn" data-c="b">b. プライマリーバランス（基礎的財政収支）</button>
+  <button class="choice-btn" data-c="c">c. 貿易収支</button>
+  <button class="choice-btn" data-c="d">d. 名目GDP成長率</button>
+  <div class="feedback"></div>
+  <div class="explanation"><strong>プライマリーバランス</strong>。日本では30年以上<strong>赤字</strong>が続いており、財政健全化の目標指標になっている。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q27</span> 「所得が低い人ほど負担が大きい」という税の性質を何というか？</div>
+  <button class="choice-btn" data-c="a">a. 累進性</button>
+  <button class="choice-btn" data-c="b">b. 逆進性</button>
+  <button class="choice-btn" data-c="c">c. 中立性</button>
+  <button class="choice-btn" data-c="d">d. 控除</button>
+  <div class="feedback"></div>
+  <div class="explanation">消費税は所得に関係なく同じ税率なので低所得者ほど負担割合が重い＝<strong>逆進性</strong>。所得税は所得が多いほど税率が高い＝<strong>累進性</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q28</span> グローバル化で企業が立地にこだわらなくなったことを受け、日本の法人税は近年どうしたか？</div>
+  <button class="choice-btn" data-c="a">a. 引き上げた</button>
+  <button class="choice-btn" data-c="b">b. 引き下げた</button>
+  <button class="choice-btn" data-c="c">c. 廃止した</button>
+  <button class="choice-btn" data-c="d">d. 据え置いた</button>
+  <div class="feedback"></div>
+  <div class="explanation">企業が税率の低い国へ移転しやすくなったため、企業をつなぎ留める狙いで法人税率は<strong>引き下げ</strong>られてきた。所得税を課す際に一定額を差し引く仕組みが<strong>控除</strong>。</div>
+</div>
+
+<h3>インフレと財政・金融政策（第10回）</h3>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q29</span> 消費・投資・政府支出などの総需要の増加によって物価水準が上がることを何というか？</div>
+  <button class="choice-btn" data-c="a">a. コストプッシュインフレ</button>
+  <button class="choice-btn" data-c="b">b. ディマンドプルインフレ</button>
+  <button class="choice-btn" data-c="c">c. スタグフレーション</button>
+  <button class="choice-btn" data-c="d">d. デフレーション</button>
+  <div class="feedback"></div>
+  <div class="explanation">需要増で起こる＝<strong>ディマンドプル（需要牽引）インフレ</strong>。原材料費など生産費用の上昇で起こる＝<strong>コストプッシュインフレ</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q30</span> 物価高とGDPの減少（不景気）が同時に起こる状態を何というか？</div>
+  <button class="choice-btn" data-c="a">a. ディマンドプルインフレ</button>
+  <button class="choice-btn" data-c="b">b. デフレスパイラル</button>
+  <button class="choice-btn" data-c="c">c. スタグフレーション</button>
+  <button class="choice-btn" data-c="d">d. ハイパーインフレ</button>
+  <div class="feedback"></div>
+  <div class="explanation">停滞（スタグネーション）＋インフレ＝<strong>スタグフレーション</strong>。コストプッシュ型で起こりやすい。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q31</span> 「限界消費性向」が意味するものは？</div>
+  <button class="choice-btn" data-c="a">a. 可処分所得に占める消費の割合</button>
+  <button class="choice-btn" data-c="b">b. 所得が1単位だけ追加的に増えたときの消費の増加額</button>
+  <button class="choice-btn" data-c="c">c. 貯蓄に回る割合</button>
+  <button class="choice-btn" data-c="d">d. 消費の平均額</button>
+  <div class="feedback"></div>
+  <div class="explanation">限界消費性向＝所得が1単位増えたときに<strong>追加的に</strong>増える消費の額（＝Δ消費／Δ所得）。「可処分所得に占める消費の割合」は平均消費性向。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q32</span> 限界消費性向が0.1のとき、毎年10兆円の財政支出を行うと、乗数効果で毎年GDPはおよそいくら増えるか？</div>
+  <button class="choice-btn" data-c="a">a. 10兆円</button>
+  <button class="choice-btn" data-c="b">b. 11兆円</button>
+  <button class="choice-btn" data-c="c">c. 1.11兆円</button>
+  <button class="choice-btn" data-c="d">d. 100兆円</button>
+  <div class="feedback"></div>
+  <div class="explanation">乗数＝1／(1−限界消費性向)＝1／(1−0.1)＝1／0.9≒1.11。10兆円 × 1.11 ≒ <strong>11兆円</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q33</span> 財政支出を増やして景気を刺激する経済政策を何というか？</div>
+  <button class="choice-btn" data-c="a">a. 拡張的（積極的）財政政策</button>
+  <button class="choice-btn" data-c="b">b. 緊縮的財政政策</button>
+  <button class="choice-btn" data-c="c">c. 金融引き締め政策</button>
+  <button class="choice-btn" data-c="d">d. 中立的政策</button>
+  <div class="feedback"></div>
+  <div class="explanation">支出を増やす／減税する＝<strong>拡張的（積極的）財政政策</strong>。支出を減らす／増税する＝<strong>緊縮的財政政策</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q34</span> 価格を改定する際に、レジ改修などにかかるコストを何というか？</div>
+  <button class="choice-btn" data-c="a">a. サンク・コスト</button>
+  <button class="choice-btn" data-c="b">b. メニュー・コスト</button>
+  <button class="choice-btn" data-c="c">c. 靴のコスト</button>
+  <button class="choice-btn" data-c="d">d. 機会費用</button>
+  <div class="feedback"></div>
+  <div class="explanation">価格表示の張り替えやレジ・システム改修など、価格変更そのものにかかる費用が<strong>メニュー・コスト</strong>。インフレで現金価値が減るのを避けようと何度も銀行に行く手間が「靴のコスト」。</div>
+</div>
+
+<div class="quiz" data-correct="d">
+  <div class="quiz-q"><span class="qnum">Q35</span> 名目金利から物価変動（期待インフレ）を除いた金利を「実質金利」という。期待インフレ率が上昇すると、実質金利と投資はどうなるか？</div>
+  <button class="choice-btn" data-c="a">a. 実質金利は上昇し、投資は減少する</button>
+  <button class="choice-btn" data-c="b">b. 実質金利は上昇し、投資は増加する</button>
+  <button class="choice-btn" data-c="c">c. 実質金利は低下し、投資は減少する</button>
+  <button class="choice-btn" data-c="d">d. 実質金利は低下し、投資は増加する</button>
+  <div class="feedback"></div>
+  <div class="explanation">実質金利 ≒ 名目金利 − 期待インフレ率。期待インフレが上がると（名目金利一定なら）<strong>実質金利は低下</strong>→借入が有利になり<strong>投資は増加</strong>。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q36</span> 中央銀行が金融引き締めで国債買い入れを減額すると、貨幣市場・財市場ではどうなるか？</div>
+  <button class="choice-btn" data-c="a">a. 貨幣供給曲線が右へ移動し、金利が低下、GDPが増加</button>
+  <button class="choice-btn" data-c="b">b. 貨幣供給曲線が左へ移動し、金利が上昇、投資が減りGDPが減少</button>
+  <button class="choice-btn" data-c="c">c. 金利は変わらず物価だけ下がる</button>
+  <button class="choice-btn" data-c="d">d. 総需要曲線が右へ移動する</button>
+  <div class="feedback"></div>
+  <div class="explanation">引き締め→貨幣供給<strong>減（曲線左）</strong>→金利<strong>上昇</strong>→投資<strong>減少</strong>→GDP<strong>減少</strong>。総需要曲線も左へ移動し、物価は下落、GDPは減少する。</div>
+</div>
+
+<h3>国際収支・為替（第11回）</h3>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q37</span> 経常収支のうち、近年最も黒字幅が大きいのはどれか？</div>
+  <button class="choice-btn" data-c="a">a. 第一次所得収支</button>
+  <button class="choice-btn" data-c="b">b. 貿易収支</button>
+  <button class="choice-btn" data-c="c">c. サービス収支</button>
+  <button class="choice-btn" data-c="d">d. 第二次所得収支</button>
+  <div class="feedback"></div>
+  <div class="explanation">経常収支＝財・サービス収支＋所得収支。近年の日本は海外投資からの利子・配当（<strong>第一次所得収支</strong>）の黒字が最大の柱。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q38</span> 金融収支のうち「直接投資」に該当するのはどれか？</div>
+  <button class="choice-btn" data-c="a">a. 海外に子会社を10億円投資して作った</button>
+  <button class="choice-btn" data-c="b">b. 海外の子会社が儲かり、日本の本社に配当金5,000万円を送金した</button>
+  <button class="choice-btn" data-c="c">c. 海外の株式を短期売買した</button>
+  <button class="choice-btn" data-c="d">d. 輸出代金を受け取った</button>
+  <div class="feedback"></div>
+  <div class="explanation">経営支配を目的に海外に拠点を作る・出資するのが<strong>直接投資</strong>。子会社からの配当受取は「第一次所得収支」、短期の株式売買は「証券投資」。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q39</span> クラウドサービス・著作権使用料・コンサルなど、複数分野のデジタル関連サービスを輸入に頼るために生じる赤字を何というか？</div>
+  <button class="choice-btn" data-c="a">a. 貿易赤字</button>
+  <button class="choice-btn" data-c="b">b. 財政赤字</button>
+  <button class="choice-btn" data-c="c">c. デジタル赤字</button>
+  <button class="choice-btn" data-c="d">d. 経常赤字</button>
+  <div class="feedback"></div>
+  <div class="explanation">GAFAなど海外デジタルサービスへの支払超過で生じるサービス収支の赤字が<strong>デジタル赤字</strong>。近年拡大が問題視されている。</div>
+</div>
+
+<div class="quiz" data-correct="a">
+  <div class="quiz-q"><span class="qnum">Q40</span> 日銀が金融引き締め政策を行うと、理論上、為替レートはどう動くか？</div>
+  <button class="choice-btn" data-c="a">a. 円高ドル安になる</button>
+  <button class="choice-btn" data-c="b">b. 円安ドル高になる</button>
+  <button class="choice-btn" data-c="c">c. 変わらない</button>
+  <button class="choice-btn" data-c="d">d. 固定される</button>
+  <div class="feedback"></div>
+  <div class="explanation">引き締め→日本の金利上昇→円建て資産の魅力が増し円が買われる→<strong>円高ドル安</strong>。円高だと輸出入は減少方向に働く。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q41</span> アメリカの中央銀行（FRB）が政策金利を引き上げると、理論上、為替レートはどうなるか？</div>
+  <button class="choice-btn" data-c="a">a. 円高ドル安</button>
+  <button class="choice-btn" data-c="b">b. 円安ドル高</button>
+  <button class="choice-btn" data-c="c">c. 変わらない</button>
+  <button class="choice-btn" data-c="d">d. ユーロ高になる</button>
+  <div class="feedback"></div>
+  <div class="explanation">米金利上昇→ドル建て資産が有利→ドルが買われる→<strong>円安ドル高</strong>。日本の財政不安（債務残高増）で円が売られる場合も円安ドル高に。</div>
+</div>
+
+<h3>資産価格・利子率（第12回）</h3>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q42</span> 1年後に2万円を受け取れるとする。金利が年1%で一定のとき、その割引現在価値はおよそいくらか？</div>
+  <button class="choice-btn" data-c="a">a. 2.02万円</button>
+  <button class="choice-btn" data-c="b">b. 1.98万円</button>
+  <button class="choice-btn" data-c="c">c. 2.00万円</button>
+  <button class="choice-btn" data-c="d">d. 1.80万円</button>
+  <div class="feedback"></div>
+  <div class="explanation">割引現在価値＝将来価値 ÷ (1＋金利)＝20,000 ÷ 1.01 ≒ 19,802円 ≒ <strong>1.98万円</strong>。将来のお金は現在価値に直すと目減りする。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q43</span> 配当が1株156円、金利（政策金利）1%、リスクプレミアムを考えないとき、株価の理論値はいくらか？</div>
+  <button class="choice-btn" data-c="a">a. 67,350円</button>
+  <button class="choice-btn" data-c="b">b. 15,600円</button>
+  <button class="choice-btn" data-c="c">c. 154円</button>
+  <button class="choice-btn" data-c="d">d. 156円</button>
+  <div class="feedback"></div>
+  <div class="explanation">株価理論値＝配当 ÷ 金利＝156 ÷ 0.01＝<strong>15,600円</strong>（配当割引モデル）。</div>
+</div>
+
+<div class="quiz" data-correct="b">
+  <div class="quiz-q"><span class="qnum">Q44</span> 日銀の利上げで政策金利が上昇すると、株価の理論値はどうなるか？</div>
+  <button class="choice-btn" data-c="a">a. 上昇する</button>
+  <button class="choice-btn" data-c="b">b. 下落する</button>
+  <button class="choice-btn" data-c="c">c. 変化はない</button>
+  <button class="choice-btn" data-c="d">d. 2倍になる</button>
+  <div class="feedback"></div>
+  <div class="explanation">株価理論値＝配当 ÷ 金利。分母の金利が上がると理論値は<strong>下落</strong>。配当が減少すると予想される場合も同様に株価は下落する。</div>
+</div>
+
+<div class="quiz" data-correct="c">
+  <div class="quiz-q"><span class="qnum">Q45</span> 日本の財政再建が遅れると予想されると、10年物国債の需要・価格・利回りはそれぞれどうなるか？</div>
+  <button class="choice-btn" data-c="a">a. 需要増加・価格上昇・利回り上昇</button>
+  <button class="choice-btn" data-c="b">b. 需要増加・価格上昇・利回り低下</button>
+  <button class="choice-btn" data-c="c">c. 需要減少・価格下落・利回り上昇</button>
+  <button class="choice-btn" data-c="d">d. 需要減少・価格上昇・利回り低下</button>
+  <div class="feedback"></div>
+  <div class="explanation">財政不安→国債が売られ需要<strong>減少</strong>→価格<strong>下落</strong>。債券価格と利回りは逆方向に動くので、価格下落＝利回り<strong>上昇</strong>。</div>
+</div>
+
+<div class="controls">
+  <button onclick="resetQuiz()">🔄 クイズをリセット</button>
+</div>
+
+<script>
+let answered = new Set();
+let correct = 0;
+const total = document.querySelectorAll('.quiz').length;
+document.getElementById('total').textContent = total;
+
+document.querySelectorAll('.quiz').forEach((quiz, idx) => {
+  const correctAns = quiz.dataset.correct;
+  const fb = quiz.querySelector('.feedback');
+  const exp = quiz.querySelector('.explanation');
+  quiz.querySelectorAll('.choice-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const choice = btn.dataset.c;
+      if (choice === correctAns) {
+        btn.classList.add('correct');
+        fb.textContent = '⭕ 正解！';
+        fb.className = 'feedback show correct-fb';
+        exp.style.display = 'block';
+        quiz.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+        if (!answered.has(idx)) {
+          answered.add(idx);
+          correct++;
+          document.getElementById('score').textContent = correct;
+        }
+      } else {
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        fb.textContent = '❌ 不正解。もう一度考えてみよう。';
+        fb.className = 'feedback show wrong-fb';
+      }
+    });
+  });
+});
+
+function resetQuiz() {
+  answered.clear();
+  correct = 0;
+  document.getElementById('score').textContent = 0;
+  document.querySelectorAll('.quiz').forEach(quiz => {
+    quiz.querySelectorAll('.choice-btn').forEach(b => {
+      b.classList.remove('correct', 'wrong');
+      b.disabled = false;
+    });
+    quiz.querySelector('.feedback').className = 'feedback';
+    quiz.querySelector('.feedback').textContent = '';
+    quiz.querySelector('.explanation').style.display = 'none';
+  });
+}
+</script>
+
+<!-- ============ 第7回 ============ -->
+<h2>第7回　GDPと物価・失業</h2>
+
+<div class="q">
+  <p><span class="q-num">問7-1.</span> <span class="tag">循環図</span> 家計は「労働市場」「金融市場」「財・サービス市場」でそれぞれ何を提供し、何を得る（する）か。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      労働市場：<strong>労働力</strong>を提供し<strong>労働所得</strong>を得る<br>
+      金融市場：資金を提供し<strong>利子・配当所得</strong>を得る<br>
+      財・サービス市場：<strong>消費</strong>をする
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問7-2.</span> <span class="tag">用語</span> GDPの定義を答えよ。また、中間財が含まれない理由を述べよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">GDP＝一定期間に<strong>国内</strong>で新しく生産された<strong>最終的な</strong>財・サービスの市場取引総額。中間財を含めると二重計算になるため、最終財のみを数える。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問7-3.</span> <span class="tag">GDP/GNP</span> 次はそれぞれ日本のGDP・GNPどちらに計上されるか（またはされないか）。</p>
+  <ul class="choices">
+    <li>(a) ドイツで生産されたベンツ</li>
+    <li>(b) 日本企業ユニクロが中国で生産した衣類</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      (a) 日本のGDPにも日本のGNPにも<strong>含まれない</strong>（ドイツのGDPに計上）<br>
+      (b) 日本のGDPには含まれないが、<strong>日本のGNPに加算</strong>される（国民＝日本企業が生産したため）
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問7-4.</span> <span class="tag">用語</span> 名目GDPと実質GDPの違いを説明せよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>名目GDP</strong>：そのときどきの価格で計算したGDP。<strong>実質GDP</strong>：基準年の価格を用いて各年の生産量を評価したGDP（物価変動の影響を除いたもの）。景気の実態は実質で見る。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問7-5.</span> <span class="tag">政策効果</span> 政府が消費税を1%に減税すると、他の条件が一定のときGDPにどう影響するか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">減税で消費が増える→総需要が増える→GDPを<strong>増加させる方向</strong>に働く。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問7-6.</span> <span class="tag">物価</span> 消費者物価指数（CPI）の基準年は何年か。また、次の政策はCPIをどちらに動かすか。</p>
+  <ul class="choices">
+    <li>(a) 高校無償化</li>
+    <li>(b) ガソリン補助金の減額</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      基準年：<strong>2020年</strong>（100として指数化）<br>
+      (a) 教育費が下がる→CPIを<strong>下げる</strong><br>
+      (b) ガソリン価格が上がる→CPIを<strong>上げる</strong>
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問7-7.</span> <span class="tag">失業</span> 政府が非正規雇用を正規雇用に転換する政策を行うと、失業率はどうなるか。理由も述べよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>変わらない</strong>。正規・非正規はどちらも「就業者」であり、就業者数も失業者数も変化しないため、失業率は動かない。</div>
+  </details>
+</div>
+
+<!-- ============ 第8回 ============ -->
+<h2>第8回　金融のしくみと金融政策</h2>
+
+<div class="q">
+  <p><span class="q-num">問8-1.</span> <span class="tag">用語</span> 次の用語を答えよ。</p>
+  <ul class="choices">
+    <li>(a) 銀行を介して資金が貸し手から借り手に融通される仕組み</li>
+    <li>(b) 債券・株式などの有価証券を発行して市場から直接資金を集める仕組み</li>
+    <li>(c) 預金につく利子／(d) 銀行が融資するときにつく利子</li>
+    <li>(e) 優良企業向けの低い貸出金利</li>
+    <li>(f) 企業が倒産したとき、債券と株式で優先的に弁済されるのはどちらか</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      (a) <strong>間接金融</strong>　(b) <strong>直接金融</strong><br>
+      (c) <strong>預金金利</strong>　(d) <strong>貸出金利</strong><br>
+      (e) <strong>長期プライムレート</strong><br>
+      (f) <strong>債券</strong>（債権者が株主より優先）
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問8-2.</span> <span class="tag">計算</span> 年利0.7%（固定・単利）の定期預金に100万円を5年間預けると、税引き前の受取利子はいくらか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">1,000,000 × 0.007 × 5 ＝ <strong>35,000円</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問8-3.</span> <span class="tag">用語</span> 次を答えよ。</p>
+  <ul class="choices">
+    <li>(a) 硬貨や紙幣などの現金</li>
+    <li>(b) M1 の構成</li>
+    <li>(c) 金融機関が中央銀行に預ける義務のあるお金／実際の預け残高</li>
+    <li>(d) 中央銀行が直接コントロールできるもの（マネタリーベース）</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      (a) <strong>現金通貨</strong><br>
+      (b) M1 ＝ <strong>現金通貨 ＋ 預金通貨</strong><br>
+      (c) 義務分＝<strong>法定準備金</strong>／残高＝<strong>準備預金</strong><br>
+      (d) マネタリーベース ＝ <strong>現金通貨 ＋ 準備預金</strong>
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問8-4.</span> <span class="tag">金利</span> 次を答えよ。</p>
+  <ul class="choices">
+    <li>(a) 金融機関が中央銀行から借りるときの金利</li>
+    <li>(b) コール市場（1日程度の超短期）でつく金利</li>
+    <li>(c) 現在の日銀の政策金利</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">(a) <strong>公定歩合</strong>　(b) <strong>コールレート</strong>　(c) <strong>無担保コール翌日物金利</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問8-5.</span> <span class="tag">金融政策</span> 買いオペ・売りオペの内容と効果、金融緩和・金融引き締めの定義を答えよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      <strong>買いオペ</strong>：中央銀行が国債等を買う→資金供給↑（緩和）<br>
+      <strong>売りオペ</strong>：中央銀行が国債等を売る→資金吸収（引き締め）<br>
+      <strong>金融緩和</strong>：貨幣供給量を増やし物価を押し上げる政策<br>
+      <strong>金融引き締め</strong>：貨幣供給量を減らし物価を引き下げる政策
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問8-6.</span> <span class="tag">因果</span> 2013年の日銀による大量の国債買い入れ（買いオペ）の効果を、貨幣供給量→投資→物価の順に説明せよ。また、利上げが企業投資・住宅投資に与える影響は。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      買いオペ→貨幣供給量<strong>増加</strong>→金利低下→投資<strong>増加</strong>→物価<strong>上昇</strong>。<br>
+      利上げ（政策金利上昇）→借入コスト増→企業投資・住宅投資ともに<strong>減少</strong>。
+    </div>
+  </details>
+</div>
+
+<!-- ============ 第9回 ============ -->
+<h2>第9回　財政・税・国債</h2>
+
+<div class="q">
+  <p><span class="q-num">問9-1.</span> <span class="tag">用語</span> 財政の役割のうち「過度な不平等を是正すること」を何というか。また財政の3機能を挙げよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>所得の再配分</strong>。3機能＝①資源配分（公共財の提供）②所得の再配分③経済の安定化（自動安定装置＝ビルトインスタビライザー）。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問9-2.</span> <span class="tag">予算</span> 毎年1回作る基本予算と、災害等に対応する臨時予算をそれぞれ何というか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">基本予算＝<strong>一般会計予算</strong>／臨時予算＝<strong>補正予算</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問9-3.</span> <span class="tag">歳出・歳入</span> 次に当てはまる語を答えよ。</p>
+  <ul class="choices">
+    <li>(a) 政策遂行にかかる費用／(b) 国債発行に伴う費用</li>
+    <li>(c) 政策的経費で最も多くを占めるもの</li>
+    <li>(d) 税収で最も多い税目</li>
+    <li>(e) 政府が発行する国債による収入の計上先</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      (a) <strong>政策的経費</strong>　(b) <strong>国債費</strong><br>
+      (c) <strong>社会保障関係費</strong><br>
+      (d) <strong>消費税</strong><br>
+      (e) <strong>公債金収入</strong>
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問9-4.</span> <span class="tag">用語</span> 政策的経費を公債金収入以外の歳入でどれだけまかなえているかを示す指標は何か。日本の現状は黒字か赤字か。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>プライマリーバランス（基礎的財政収支）</strong>。日本では30年以上<strong>赤字</strong>が続いている。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問9-5.</span> <span class="tag">税の性質</span> 次を答えよ。</p>
+  <ul class="choices">
+    <li>(a) 所得が低い人ほど負担が大きい性質（消費税）</li>
+    <li>(b) 所得が多い人ほど課税率が高い性質（所得税）</li>
+    <li>(c) 個人の事情に合わせて課税前に一定金額を差し引く仕組み</li>
+    <li>(d) グローバル化を受けて日本が法人税率をどうしたか</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">(a) <strong>逆進性</strong>　(b) <strong>累進性</strong>　(c) <strong>控除</strong>　(d) <strong>引き下げた</strong></div>
+  </details>
+</div>
+
+<!-- ============ 第10回 ============ -->
+<h2>第10回　乗数効果とインフレ</h2>
+
+<div class="q">
+  <p><span class="q-num">問10-1.</span> <span class="tag">用語</span> 限界消費性向とは何か（式でも表せ）。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">所得が1単位追加的に増えたときの消費の増加額。<strong>限界消費性向 ＝ Δ消費 ÷ Δ所得</strong>。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問10-2.</span> <span class="tag">計算</span> 限界消費性向が0.1のとき、毎年10兆円の財政支出でGDPはおよそいくら増えるか。乗数の式も示せ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">乗数 ＝ 1 ÷ (1 − 0.1) ＝ 1 ÷ 0.9 ≒ 1.11<br>GDP増加 ＝ 10兆円 × 1.11 ≒ <strong>11兆円</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問10-3.</span> <span class="tag">用語</span> 次のインフレをそれぞれ何というか。</p>
+  <ul class="choices">
+    <li>(a) 総需要の増加により均衡物価水準が上がること</li>
+    <li>(b) 生産費用の上昇により発生するインフレ</li>
+    <li>(c) 物価高とGDPの減少（不景気）が同時に起こること</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">(a) <strong>ディマンドプルインフレ</strong>　(b) <strong>コストプッシュインフレ</strong>　(c) <strong>スタグフレーション</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問10-4.</span> <span class="tag">用語</span> 価格改定に伴うレジ・システム改修などのコストを何というか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>メニュー・コスト</strong>（張り替え・システム改修など価格変更そのものにかかる費用）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問10-5.</span> <span class="tag">因果</span> 名目金利から物価変動を除いた金利を何というか。期待インフレ率が上昇すると、その金利と投資はどうなるか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer"><strong>実質金利</strong>（≒名目金利−期待インフレ率）。期待インフレ率上昇→実質金利<strong>低下</strong>→投資<strong>増加</strong>。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問10-6.</span> <span class="tag">総合</span> 中央銀行が金融引き締め（国債買い入れ減額）を行うときの連鎖を、貨幣供給曲線→金利→投資→GDP→総需要曲線→物価→GDP の順に答えよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      貨幣供給曲線：<strong>左</strong>へ移動 → 金利：<strong>上昇</strong> → 投資：<strong>減少</strong> → GDP：<strong>減少</strong><br>
+      → 総需要曲線：<strong>左</strong>へ移動 → 物価：<strong>下落</strong> → GDP：<strong>減少</strong>
+    </div>
+  </details>
+</div>
+
+<!-- ============ 第11回 ============ -->
+<h2>第11回　国際収支と為替</h2>
+
+<div class="q">
+  <p><span class="q-num">問11-1.</span> <span class="tag">国際収支</span> 経常収支の構成を答え、令和7年度の経常収支は黒字か赤字か、また近年最も黒字幅が大きい項目を答えよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      経常収支 ＝ <strong>財・サービス収支</strong> ＋ <strong>所得収支</strong>。<br>
+      令和7年度は<strong>黒字</strong>。近年最大の黒字項目は<strong>第一次所得収支</strong>（海外投資からの利子・配当）。<br>
+      <small>※ 財・サービス収支の内訳（貿易収支／サービス収支のどちらが黒字か）は年度により変動。財務省「国際収支状況」で要確認。</small>
+    </div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問11-2.</span> <span class="tag">用語</span> 次を答えよ。</p>
+  <ul class="choices">
+    <li>(a) 金融収支のうち、海外に子会社を作るなど経営支配を目的とした投資</li>
+    <li>(b) デジタル関連サービスの輸入超過で生じる赤字</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">(a) <strong>直接投資</strong>　(b) <strong>デジタル赤字</strong>（子会社からの配当受取は第一次所得収支に計上される点に注意）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問11-3.</span> <span class="tag">因果</span> 日銀が金融引き締めを行うときの連鎖（金利→投資→為替→輸出入→総需要→GDP）を答えよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">金利<strong>上昇</strong>→投資<strong>減少</strong>→為替は<strong>円高ドル安</strong>→輸出入<strong>減少</strong>→国内総需要<strong>減少</strong>→GDP<strong>減少</strong>。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問11-4.</span> <span class="tag">為替</span> 次の場合、理論上の為替レートはどう動くか。</p>
+  <ul class="choices">
+    <li>(a) アメリカの中央銀行が政策金利を引き上げる</li>
+    <li>(b) 日本の債務残高増に市場が不安を持つ</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">(a) <strong>円安ドル高</strong>（ドル建て資産が有利でドルが買われる）　(b) <strong>円安ドル高</strong>（円の信認低下で円が売られる）</div>
+  </details>
+</div>
+
+<!-- ============ 第12回 ============ -->
+<h2>第12回　割引現在価値・株価・国債利回り</h2>
+
+<div class="q">
+  <p><span class="q-num">問12-1.</span> <span class="tag">計算</span> 1年後に2万円受け取れるとする。金利が年1%で一定のとき、割引現在価値を求めよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">20,000 ÷ (1＋0.01) ＝ 20,000 ÷ 1.01 ≒ <strong>19,802円（約1.98万円）</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問12-2.</span> <span class="tag">計算</span> 配当が1株156円、金利（政策金利）1%、リスクプレミアムを考えないとき、株価の理論値を求めよ。式も示せ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">株価理論値 ＝ 配当 ÷ 金利 ＝ 156 ÷ 0.01 ＝ <strong>15,600円</strong>（配当割引モデル）</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問12-3.</span> <span class="tag">因果</span> 次の場合、株価の理論値はどうなるか。</p>
+  <ul class="choices">
+    <li>(a) 日銀の利上げで政策金利が上昇</li>
+    <li>(b) 企業業績悪化で配当が減少すると予想</li>
+  </ul>
+  <details><summary>解答を表示</summary>
+    <div class="answer">(a) 分母の金利↑→株価理論値は<strong>下落</strong>　(b) 分子の配当↓→株価理論値は<strong>下落</strong></div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問12-4.</span> <span class="tag">因果</span> 日本の財政再建が遅れると予想されると、10年物国債の需要・価格・利回りはそれぞれどうなるか。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">需要<strong>減少</strong>→国債価格<strong>下落</strong>→（価格と逆に動くので）利回り<strong>上昇</strong>。</div>
+  </details>
+</div>
+
+<div class="q">
+  <p><span class="q-num">問12-5.</span> <span class="tag">要点整理</span> 「債券価格」と「利回り」の関係、「金利」と「株価・投資・現在価値」の関係を1行でまとめよ。</p>
+  <details><summary>解答を表示</summary>
+    <div class="answer">
+      債券価格 ↑ ⇔ 利回り ↓（逆方向）。<br>
+      金利 ↑ → 株価理論値 ↓・投資 ↓・割引現在価値 ↓（いずれも金利と逆方向）。
+    </div>
+  </details>
+</div>
+
+<div class="info" style="margin-top:40px;">
+  📌 <strong>頻出の対比（暗記用）</strong>
+  <table class="tbl">
+    <tr><th>テーマ</th><th>ポイント</th></tr>
+    <tr><td>GDP と GNP</td><td>GDP＝国内基準／GNP＝国民（自国主体）基準</td></tr>
+    <tr><td>直接金融 と 間接金融</td><td>直接＝証券発行で市場から／間接＝銀行が仲介</td></tr>
+    <tr><td>M1 と マネタリーベース</td><td>M1＝現金通貨＋預金通貨／MB＝現金通貨＋準備預金</td></tr>
+    <tr><td>買いオペ と 売りオペ</td><td>買い＝資金供給（緩和）／売り＝資金吸収（引き締め）</td></tr>
+    <tr><td>累進性 と 逆進性</td><td>累進＝所得税（高所得ほど高率）／逆進＝消費税（低所得ほど重い）</td></tr>
+    <tr><td>ディマンドプル と コストプッシュ</td><td>需要増で物価上昇／費用増で物価上昇（スタグフレーションの元）</td></tr>
+    <tr><td>金利 と 資産価格</td><td>金利↑ → 株価↓・投資↓・現在価値↓・国債価格↓（利回り↑）</td></tr>
+    <tr><td>金融緩和 と 為替</td><td>緩和（金利↓）→円安／引き締め（金利↑）→円高</td></tr>
+  </table>
+</div>
+
+</body>
+</html>
